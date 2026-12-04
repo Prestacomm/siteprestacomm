@@ -49,6 +49,10 @@ There is no pricing section and no platform marquee anymore (both were removed o
 
 **`#faq`** (bg `--bg-3`): 6 `<details>`/`<summary>` accordion items. No JS needed — native HTML. Icon rotates 45° on `details[open]` via CSS. One answer ("Y a-t-il un engagement de durée ?") still talks about monthly/quarterly/annual formulas that no longer exist on the site; rewrite it when the offer is decided.
 
+## Portfolio page
+
+**`portfolio.html`** is a second static page ("Nos réalisations": hero, filter chips, masonry grid of photos, lightbox, client logo slider, closing CTA). It is generated from `index.html` by copying its whole `<style>` block (so the brand tokens and shared components are identical) plus a page-specific CSS block at the end. **If you change brand tokens, the nav, the footer or the logo slider in `index.html`, apply the same change in `portfolio.html`.** Add a project by adding a `<button class="pf-item" data-cat="produit|exterieur|evenement" data-title="…" data-sub="…">` with an `<img>`; add `data-video="assets/gallery/clip.mp4"` (short mp4) or `data-youtube="VIDEO_ID"` to open a video in the lightbox instead of the photo. The home page links to it from the gallery section.
+
 ## Key JS patterns
 
 - **`.js-ready .reveal`** — elements start visible; GSAP hides them (`opacity:0, y:36px`) only after `js-ready` is added to `<html>`. Always test with a real server, not `file://`.
