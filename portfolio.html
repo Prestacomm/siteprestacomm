@@ -1183,6 +1183,8 @@
     .pf-hero .sec-label { justify-content: center; }
     .pf-hero .sec-title { font-size: clamp(2.6rem, 6vw, 5rem); margin: 1.2rem auto 1.2rem; max-width: 16ch; text-wrap: balance; }
     .pf-hero .sec-sub { margin: 0 auto 2rem; max-width: 56ch; }
+    .pf-back { display: flex; width: fit-content; align-items: center; gap: 0.5rem; margin: 0 auto 1.6rem; padding: 0.5rem 1rem; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--fg); font-weight: 600; font-size: 0.85rem; text-decoration: none; transition: background 0.25s, color 0.25s; }
+    .pf-back:hover { background: var(--fg); color: var(--bg); }
     .pf-hero-ctas { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; }
     .pf-filters { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; padding: 2.5rem 5vw 2rem; }
     .pf-chip {
@@ -1278,6 +1280,7 @@
 <nav id="nav">
   <a href="index.html" class="nav-logo" aria-label="Prestacomm, accueil"><img src="assets/logo.png" alt="Prestacomm" /></a>
   <ul class="nav-links">
+    <li><a href="index.html">Accueil</a></li>
     <li><a href="index.html#services">Services</a></li>
     <li><a href="portfolio.html" aria-current="page">Réalisations</a></li>
     <li><a href="index.html#faq">FAQ</a></li>
@@ -1286,6 +1289,7 @@
 </nav>
 
 <header class="pf-hero">
+  <a class="pf-back" href="index.html"><svg width="14" height="14" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M12.5 7.5h-10M6.5 3.5l-4 4 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Retour à l'accueil</a>
   <div class="sec-label">Nos réalisations</div>
   <h1 class="sec-title">Du travail qui <em>parle</em></h1>
   <p class="sec-sub">Shootings, événements et contenus pour les réseaux : ce que nous faisons, au plus près des entreprises et producteurs locaux.</p>
@@ -1391,6 +1395,7 @@
 <footer>
   <a href="index.html" class="footer-logo" aria-label="Prestacomm, accueil"><img src="assets/logo.png" alt="Prestacomm" /></a>
   <ul class="footer-links">
+    <li><a href="index.html">Accueil</a></li>
     <li><a href="index.html#services">Services</a></li>
     <li><a href="portfolio.html">Réalisations</a></li>
     <li><a href="index.html#process">Méthode</a></li>
