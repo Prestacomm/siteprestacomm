@@ -49,6 +49,10 @@ There is no pricing section and no platform marquee anymore (both were removed o
 
 **`#faq`** (bg `--bg-3`): 6 `<details>`/`<summary>` accordion items. No JS needed — native HTML. Icon rotates 45° on `details[open]` via CSS. One answer ("Y a-t-il un engagement de durée ?") still talks about monthly/quarterly/annual formulas that no longer exist on the site; rewrite it when the offer is decided.
 
+## Footer and floating button
+
+The footer is a brand-colour band (`.site-footer`: white logo via CSS filter, links, "Nous contacter" button, giant `PRESTACOMM` watermark `.sf-mark`) followed by a floating "Prendre un rendez-vous" button (`#fab`, shown after the first screen, hidden near `#booking`, `.pf-cta` and the footer). Both pages carry the same markup. The footer has no social-media icons or legal links yet: they need the real account URLs and the legal pages (mentions légales, etc.).
+
 ## Portfolio page
 
 **`portfolio.html`** is a second static page ("Nos réalisations": hero, filter chips, masonry grid of photos, lightbox, client logo slider, closing CTA). It is generated from `index.html` by copying its whole `<style>` block (so the brand tokens and shared components are identical) plus a page-specific CSS block at the end. **If you change brand tokens, the nav, the footer or the logo slider in `index.html`, apply the same change in `portfolio.html`.** Add a project by adding a `<button class="pf-item" data-cat="produit|exterieur|evenement" data-title="…" data-sub="…">` with an `<img>`; add `data-video="assets/gallery/clip.mp4"` (short mp4) or `data-youtube="VIDEO_ID"` to open a video in the lightbox instead of the photo. The home page links to it from the gallery section.
