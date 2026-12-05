@@ -703,11 +703,24 @@
       background: var(--blue-wash); color: var(--fg);
       font-size: 0.74rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
     }
-    .t-card--wide .t-author { margin-top: 0.4rem; }
+    .t-logo { display: block; width: 100%; max-width: 150px; height: 96px; object-fit: contain; object-position: left center; margin-bottom: 1rem; }
+    /* long review folded by default (script adds .is-collapsible); the full text stays in the page */
+    .t-card--wide.is-collapsible:not(.is-open) .t-body {
+      max-height: 10.5rem; overflow: hidden;
+      -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent);
+    }
+    .t-more {
+      margin-top: 0.9rem; padding: 0.55rem 1.1rem; border-radius: 999px;
+      border: 1px solid var(--border); background: #fff; color: var(--fg);
+      font: inherit; font-weight: 600; font-size: 0.85rem; cursor: pointer;
+      transition: background 0.25s, color 0.25s, border-color 0.25s;
+    }
+    .t-more:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+    .t-more:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
     .t-card--wide .t-text { margin-bottom: 0.9rem; }
     .t-card--wide .t-text:last-child { margin-bottom: 0; }
     .t-card--wide .t-text strong { font-style: normal; font-weight: 600; color: var(--fg); }
-    @media (max-width: 900px) { .t-card--wide { grid-template-columns: 1fr; padding: 2rem; } }
+    @media (max-width: 900px) { .t-card--wide { grid-template-columns: 1fr; padding: 2rem; } .t-card--wide.is-collapsible:not(.is-open) .t-body { max-height: 12rem; } }
 
     /* ── BOOKING ──────────────────────────── */
     #booking {
@@ -1600,15 +1613,12 @@
     <div class="t-card t-card--wide reveal">
       <div>
         <div class="t-source">Avis Google</div>
-        <div class="t-author">
-          <div class="t-avatar" aria-hidden="true">VD</div>
-          <div>
-            <div class="t-name">La Villa Dunois</div>
-            <div class="t-role">Client depuis plus d'un an</div>
-          </div>
-        </div>
+        <img class="t-logo" src="assets/clients/villa-dunois.png" alt="La Villa Dunois" loading="lazy" />
+        <div class="t-name">La Villa Dunois</div>
+        <div class="t-role">Client depuis plus d'un an</div>
       </div>
-      <div class="t-body">
+      <div class="t-right">
+      <div class="t-body" id="avis-villa-dunois">
         <p class="t-text">Prestacomm gère mes réseaux sociaux depuis plus d'une année maintenant.</p>
         <p class="t-text">Lorick, Killian, Mathilde ... sont très réactif, à l’écoute et surtout capable de s’adapter à mes besoins avec une véritable approche « à la carte ». Les tournages et shootings se déroulent toujours dans une excellente ambiance, avec beaucoup de bonne humeur et de rires, ce qui rend les moments de création particulièrement agréables.</p>
         <p class="t-text">J’apprécie également leur disponibilité et leur implication : ils n’hésitent pas à être présent lors d’événements ponctuels pour capturer les moments importants et créer du contenu authentique.</p>
@@ -1616,6 +1626,7 @@
         <p class="t-text">Un accompagnement professionnel, humain et efficace. Je suis vraiment satisfait qu'il soit venu frapper à ma porte et me proposer une collab.</p>
         <p class="t-text">Pour te faire une idée du résultat, vas jeter un œil à mon Instagram… (lavilladunois) Et n’hésitez pas à t' abonner ! 😊</p>
         <p class="t-text"><strong>Je recommande sans hésiter !</strong></p>
+      </div>
       </div>
     </div>
   </div>
@@ -2206,6 +2217,24 @@ window.addEventListener('load', () => {
     opacity: 0, y: 40, duration: 0.7, ease: 'power3.out', stagger: 0.14,
   });
 });
+
+/* Long review: fold it, keep the full text one click away */
+(function() {
+  const card = document.querySelector('.t-card--wide');
+  const body = card && card.querySelector('.t-body');
+  if (!body) return;
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 't-more';
+  btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', body.id);
+  btn.textContent = "Lire l'avis complet";
+  card.classList.add('is-collapsible');
+  body.parentElement.appendChild(btn);
+  btn.addEventListener('click', () => {
+    const open = card.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', String(open));
+    btn.textContent = open ? "Réduire l'avis" : "Lire l'avis complet";
+  });
+})();
 
 /* Intent card interaction */
 (function() {
