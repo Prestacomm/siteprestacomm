@@ -689,6 +689,39 @@
     .t-card.featured .t-name { color: var(--bg); }
     .t-role { font-size: 0.78rem; color: var(--mid); }
     .t-card.featured .t-role { color: rgba(253,234,173,0.65); }
+    /* full-width card for a long, real review */
+    .t-card--wide {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 2.2fr);
+      gap: 1.5rem 3.5rem;
+      align-items: start;
+      padding: 2.4rem;
+    }
+    .t-source {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      margin-bottom: 1.4rem; padding: 0.35rem 0.85rem; border-radius: 999px;
+      background: var(--blue-wash); color: var(--fg);
+      font-size: 0.74rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .t-logo { display: block; width: 100%; max-width: 150px; height: 96px; object-fit: contain; object-position: left center; margin-bottom: 1rem; }
+    /* long review folded by default (script adds .is-collapsible); the full text stays in the page */
+    .t-card--wide.is-collapsible:not(.is-open) .t-body {
+      max-height: 10.5rem; overflow: hidden;
+      -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent);
+    }
+    .t-more {
+      margin-top: 0.9rem; padding: 0.55rem 1.1rem; border-radius: 999px;
+      border: 1px solid var(--border); background: #fff; color: var(--fg);
+      font: inherit; font-weight: 600; font-size: 0.85rem; cursor: pointer;
+      transition: background 0.25s, color 0.25s, border-color 0.25s;
+    }
+    .t-more:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+    .t-more:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .t-card--wide .t-text { margin-bottom: 0.9rem; }
+    .t-card--wide .t-text:last-child { margin-bottom: 0; }
+    .t-card--wide .t-text strong { font-style: normal; font-weight: 600; color: var(--fg); }
+    @media (max-width: 900px) { .t-card--wide { grid-template-columns: 1fr; padding: 2rem; } .t-card--wide.is-collapsible:not(.is-open) .t-body { max-height: 12rem; } }
 
     /* ── BOOKING ──────────────────────────── */
     #booking {
@@ -1011,37 +1044,56 @@
     }
 
     /* ── FOOTER ───────────────────────────── */
-    footer {
-      padding: 2.5rem 5vw;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    /* ── FOOTER ───────────────────────────── */
+    .site-footer {
+      position: relative; overflow: hidden;
+      margin-top: 2rem; padding: 5rem 5vw 0;
+      background: var(--fg); color: var(--bg);
+      border-radius: 36px 36px 0 0;
     }
-    .footer-logo {
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 700;
-      font-size: 1.35rem;
-      letter-spacing: 0.04em;
-      color: var(--fg);
-      text-decoration: none;
-      text-transform: uppercase;
+    .site-footer::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse 45% 70% at 100% 0%, rgba(230,79,97,0.26), transparent 70%),
+                  radial-gradient(ellipse 40% 60% at 0% 40%, rgba(135,175,233,0.14), transparent 70%);
     }
-    .footer-logo { display: block; line-height: 0; }
-    .footer-logo img { height: 56px; width: auto; display: block; }
-    .footer-links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
+    .sf-inner {
+      position: relative; z-index: 1; max-width: 1100px; margin: 0 auto;
+      display: flex; flex-direction: column; align-items: center; gap: 1.8rem; text-align: center;
+      padding-bottom: clamp(6rem, 13vw, 11rem);
     }
-    .footer-links a {
-      color: var(--mid);
-      text-decoration: none;
-      font-size: 0.85rem;
-      transition: color 0.2s;
+    .sf-logo { display: block; line-height: 0; }
+    .sf-logo img { height: 64px; width: auto; display: block; filter: brightness(0) invert(1); }
+    .sf-links { display: flex; flex-wrap: wrap; gap: 0.7rem 2rem; justify-content: center; }
+    .sf-links a { color: rgba(253,234,173,0.82); text-decoration: none; font-weight: 500; font-size: 0.95rem; transition: color 0.2s; }
+    .sf-links a:hover { color: #fff; }
+    .sf-contact { display: flex; flex-wrap: wrap; gap: 0.8rem 1.4rem; align-items: center; justify-content: center; }
+    .sf-cta {
+      display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1.5rem; border-radius: 999px;
+      background: var(--bg); color: var(--fg); font-weight: 600; font-size: 0.95rem; text-decoration: none;
+      transition: transform 0.25s var(--ease), background 0.25s;
     }
-    .footer-links a:hover { color: var(--fg); }
-    .footer-copy { font-size: 0.78rem; color: var(--mid); }
+    .sf-cta:hover { transform: translateY(-2px); background: #fff; }
+    .sf-copy { font-size: 0.8rem; color: rgba(253,234,173,0.6); }
+    .sf-mark {
+      position: absolute; left: 50%; bottom: -0.16em; transform: translateX(-50%); z-index: 0;
+      font-weight: 800; font-size: clamp(3.4rem, 14.2vw, 15rem); letter-spacing: -0.05em; line-height: 0.8;
+      color: rgba(255,255,255,0.07); white-space: nowrap; pointer-events: none; user-select: none;
+    }
+    /* floating call to action */
+    .fab-cta {
+      position: fixed; z-index: 90;
+      right: max(1rem, env(safe-area-inset-right, 0px)); bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+      display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.95rem 1.4rem; border-radius: 999px;
+      background: var(--fg); color: var(--bg); font-weight: 600; font-size: 0.95rem; text-decoration: none;
+      box-shadow: 0 16px 34px -12px rgba(124,15,39,0.55);
+      opacity: 0; transform: translateY(14px); pointer-events: none;
+      transition: opacity 0.35s var(--ease), transform 0.35s var(--ease), background 0.25s;
+    }
+    .fab-cta.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+    .fab-cta:hover { background: #5d0b1d; }
+    .fab-cta:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    @media (max-width: 600px) { .fab-cta { padding: 0.85rem 1.15rem; font-size: 0.88rem; } .site-footer { border-radius: 28px 28px 0 0; padding-top: 4rem; } }
+    @media (prefers-reduced-motion: reduce) { .fab-cta, .sf-cta { transition: none; } }
 
     /* ── REVEAL UTILITY ───────────────────── */
     .js-ready .reveal { opacity: 0; transform: translateY(36px); }
@@ -1061,8 +1113,6 @@
       .process-steps { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
       .process-steps::before { display: none; }
       .test-grid { grid-template-columns: 1fr; }
-      footer { flex-direction: column; gap: 1.5rem; text-align: center; }
-      .footer-links { flex-wrap: wrap; justify-content: center; }
     }
     @media (max-width: 600px) {
       .process-steps { grid-template-columns: 1fr; }
@@ -1183,6 +1233,8 @@
     .pf-hero .sec-label { justify-content: center; }
     .pf-hero .sec-title { font-size: clamp(2.6rem, 6vw, 5rem); margin: 1.2rem auto 1.2rem; max-width: 16ch; text-wrap: balance; }
     .pf-hero .sec-sub { margin: 0 auto 2rem; max-width: 56ch; }
+    .pf-back { display: flex; width: fit-content; align-items: center; gap: 0.5rem; margin: 0 auto 1.6rem; padding: 0.5rem 1rem; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--fg); font-weight: 600; font-size: 0.85rem; text-decoration: none; transition: background 0.25s, color 0.25s; }
+    .pf-back:hover { background: var(--fg); color: var(--bg); }
     .pf-hero-ctas { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; }
     .pf-filters { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; padding: 2.5rem 5vw 2rem; }
     .pf-chip {
@@ -1226,18 +1278,27 @@
     .pf-cta-wrap { padding: 0 5vw 6rem; }
     .pf-cta {
       position: relative; overflow: hidden; max-width: 1300px; margin: 0 auto; text-align: center;
-      padding: 4.5rem 2rem; border-radius: 36px; background: var(--fg); color: var(--bg);
+      padding: 5rem 2rem; border-radius: 36px; background: var(--blue-wash); color: var(--fg);
     }
     .pf-cta::before {
       content: ''; position: absolute; inset: 0; pointer-events: none;
-      background: radial-gradient(ellipse 50% 90% at 100% 0%, rgba(230,79,97,0.3), transparent 70%),
-                  radial-gradient(ellipse 40% 80% at 0% 100%, rgba(135,175,233,0.18), transparent 70%);
+      background: radial-gradient(ellipse 50% 90% at 0% 0%, rgba(255,255,255,0.7), transparent 70%),
+                  radial-gradient(ellipse 45% 80% at 100% 100%, rgba(252,228,231,0.9), transparent 70%);
     }
     .pf-cta > * { position: relative; }
+    .pf-cta > .pf-bubbles { position: absolute; inset: 0; pointer-events: none; }
     .pf-cta h2 { font-family: var(--sans); font-weight: 700; font-size: clamp(2rem, 4.5vw, 3.4rem); letter-spacing: -0.04em; line-height: 1.05; margin-bottom: 1rem; text-wrap: balance; }
     .pf-cta h2 em { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; color: var(--gold); letter-spacing: -0.01em; }
-    .pf-cta p { color: rgba(253,234,173,0.8); max-width: 48ch; margin: 0 auto 2rem; line-height: 1.6; }
-    .pf-cta .btn-main { background: var(--bg); color: var(--fg); }
+    .pf-cta p { color: var(--mid); max-width: 48ch; margin: 0 auto 2rem; line-height: 1.6; }
+
+    .pf-bubble { position: absolute; width: 3.4rem; height: 3.4rem; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 14px 28px -12px rgba(0,0,0,0.45); animation: pfBob 7s ease-in-out infinite; }
+    .pf-bubble svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
+    .pf-bubble.b1 { top: 12%; left: 9%; } .pf-bubble.b2 { top: 18%; right: 10%; animation-delay: -2s; }
+    .pf-bubble.b3 { top: 55%; right: 5%; animation-delay: -4s; } .pf-bubble.b4 { top: 62%; left: 6%; animation-delay: -1s; }
+    .pf-bubble.b5 { bottom: 9%; left: 24%; animation-delay: -3s; width: 2.8rem; height: 2.8rem; }
+    @keyframes pfBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+    @media (max-width: 700px) { .pf-bubble.b3, .pf-bubble.b4, .pf-bubble.b5 { display: none; } .pf-bubble { width: 2.6rem; height: 2.6rem; } .pf-bubble svg { width: 1.1rem; height: 1.1rem; } .pf-bubble.b1 { top: 6%; left: 6%; } .pf-bubble.b2 { top: 8%; right: 6%; } }
+    @media (prefers-reduced-motion: reduce) { .pf-bubble { animation: none; } }
 
     /* lightbox */
     .lb {
@@ -1278,6 +1339,7 @@
 <nav id="nav">
   <a href="index.html" class="nav-logo" aria-label="Prestacomm, accueil"><img src="assets/logo.png" alt="Prestacomm" /></a>
   <ul class="nav-links">
+    <li><a href="index.html">Accueil</a></li>
     <li><a href="index.html#services">Services</a></li>
     <li><a href="portfolio.html" aria-current="page">Réalisations</a></li>
     <li><a href="index.html#faq">FAQ</a></li>
@@ -1286,6 +1348,7 @@
 </nav>
 
 <header class="pf-hero">
+  <a class="pf-back" href="index.html"><svg width="14" height="14" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M12.5 7.5h-10M6.5 3.5l-4 4 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Retour à l'accueil</a>
   <div class="sec-label">Nos réalisations</div>
   <h1 class="sec-title">Du travail qui <em>parle</em></h1>
   <p class="sec-sub">Shootings, événements et contenus pour les réseaux : ce que nous faisons, au plus près des entreprises et producteurs locaux.</p>
@@ -1371,6 +1434,7 @@
 
   <section class="pf-cta-wrap">
     <div class="pf-cta reveal">
+      <div class="pf-bubbles" aria-hidden="true"><span class="pf-bubble b1" style="color:#E4405F"><svg viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span><span class="pf-bubble b2" style="color:#0866FF"><svg viewBox="0 0 24 24"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></span><span class="pf-bubble b3" style="color:#000"><svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></span><span class="pf-bubble b4" style="color:#0A66C2"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span><span class="pf-bubble b5" style="color:#FF0000"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></span></div>
       <h2>Votre projet pourrait être <em>le prochain.</em></h2>
       <p>Parlons de votre activité et de ce que nous pouvons créer ensemble.</p>
       <a href="index.html#booking" class="btn-main">Lancer mon projet
@@ -1388,17 +1452,27 @@
   <button type="button" class="lb-next" aria-label="Suivant"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
 </div>
 
-<footer>
-  <a href="index.html" class="footer-logo" aria-label="Prestacomm, accueil"><img src="assets/logo.png" alt="Prestacomm" /></a>
-  <ul class="footer-links">
-    <li><a href="index.html#services">Services</a></li>
-    <li><a href="portfolio.html">Réalisations</a></li>
-    <li><a href="index.html#process">Méthode</a></li>
-    <li><a href="index.html#testimonials">Clients</a></li>
-    <li><a href="https://prestacomm.fr" target="_blank" rel="noopener">Site web</a></li>
-  </ul>
-  <p class="footer-copy">© 2025 Prestacomm. Tous droits réservés.</p>
+<footer class="site-footer">
+  <div class="sf-inner">
+    <a href="index.html" class="sf-logo" aria-label="Prestacomm, accueil"><img src="assets/logo.png" alt="Prestacomm" /></a>
+    <nav class="sf-links" aria-label="Pied de page">
+      <a href="index.html">Accueil</a>
+      <a href="index.html#services">Services</a>
+      <a href="portfolio.html">Réalisations</a>
+      <a href="index.html#process">Méthode</a>
+      <a href="index.html#testimonials">Avis clients</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="sf-contact">
+      <a class="sf-cta" href="index.html#booking">Nous contacter <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <p class="sf-copy">© 2026 Prestacomm. Tous droits réservés.</p>
+  </div>
+  <div class="sf-mark" aria-hidden="true">PRESTACOMM</div>
 </footer>
+
+<a href="index.html#booking" class="fab-cta" id="fab">Prendre un rendez-vous <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+
 
 <script>
 /* Lightbox + filters work without GSAP; GSAP only adds the entrance animations. */
@@ -1479,6 +1553,24 @@
     else if (e.key === 'ArrowLeft') step(-1);
     else if (e.key === 'ArrowRight') step(1);
   });
+})();
+
+/* Floating call to action: appears after the first screen, hides near the booking section and the footer */
+(function() {
+  const fab = document.getElementById('fab');
+  if (!fab) return;
+  let past = false, near = false;
+  const update = () => fab.classList.toggle('is-visible', past && !near);
+  window.addEventListener('scroll', () => { past = window.scrollY > 700; update(); }, { passive: true });
+  past = window.scrollY > 700; update();
+  if ('IntersectionObserver' in window) {
+    const hide = new Set();
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => e.isIntersecting ? hide.add(e.target) : hide.delete(e.target));
+      near = hide.size > 0; update();
+    });
+    document.querySelectorAll('#booking, .site-footer, .pf-cta').forEach(el => io.observe(el));
+  }
 })();
 
 window.addEventListener('load', () => {

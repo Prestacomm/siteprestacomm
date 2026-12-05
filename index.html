@@ -688,6 +688,39 @@
     .t-card.featured .t-name { color: var(--bg); }
     .t-role { font-size: 0.78rem; color: var(--mid); }
     .t-card.featured .t-role { color: rgba(253,234,173,0.65); }
+    /* full-width card for a long, real review */
+    .t-card--wide {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 2.2fr);
+      gap: 1.5rem 3.5rem;
+      align-items: start;
+      padding: 2.4rem;
+    }
+    .t-source {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      margin-bottom: 1.4rem; padding: 0.35rem 0.85rem; border-radius: 999px;
+      background: var(--blue-wash); color: var(--fg);
+      font-size: 0.74rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .t-logo { display: block; width: 100%; max-width: 150px; height: 96px; object-fit: contain; object-position: left center; margin-bottom: 1rem; }
+    /* long review folded by default (script adds .is-collapsible); the full text stays in the page */
+    .t-card--wide.is-collapsible:not(.is-open) .t-body {
+      max-height: 10.5rem; overflow: hidden;
+      -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent);
+    }
+    .t-more {
+      margin-top: 0.9rem; padding: 0.55rem 1.1rem; border-radius: 999px;
+      border: 1px solid var(--border); background: #fff; color: var(--fg);
+      font: inherit; font-weight: 600; font-size: 0.85rem; cursor: pointer;
+      transition: background 0.25s, color 0.25s, border-color 0.25s;
+    }
+    .t-more:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+    .t-more:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .t-card--wide .t-text { margin-bottom: 0.9rem; }
+    .t-card--wide .t-text:last-child { margin-bottom: 0; }
+    .t-card--wide .t-text strong { font-style: normal; font-weight: 600; color: var(--fg); }
+    @media (max-width: 900px) { .t-card--wide { grid-template-columns: 1fr; padding: 2rem; } .t-card--wide.is-collapsible:not(.is-open) .t-body { max-height: 12rem; } }
 
     /* ── BOOKING ──────────────────────────── */
     #booking {
@@ -1010,37 +1043,56 @@
     }
 
     /* ── FOOTER ───────────────────────────── */
-    footer {
-      padding: 2.5rem 5vw;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    /* ── FOOTER ───────────────────────────── */
+    .site-footer {
+      position: relative; overflow: hidden;
+      margin-top: 2rem; padding: 5rem 5vw 0;
+      background: var(--fg); color: var(--bg);
+      border-radius: 36px 36px 0 0;
     }
-    .footer-logo {
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 700;
-      font-size: 1.35rem;
-      letter-spacing: 0.04em;
-      color: var(--fg);
-      text-decoration: none;
-      text-transform: uppercase;
+    .site-footer::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse 45% 70% at 100% 0%, rgba(230,79,97,0.26), transparent 70%),
+                  radial-gradient(ellipse 40% 60% at 0% 40%, rgba(135,175,233,0.14), transparent 70%);
     }
-    .footer-logo { display: block; line-height: 0; }
-    .footer-logo img { height: 56px; width: auto; display: block; }
-    .footer-links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
+    .sf-inner {
+      position: relative; z-index: 1; max-width: 1100px; margin: 0 auto;
+      display: flex; flex-direction: column; align-items: center; gap: 1.8rem; text-align: center;
+      padding-bottom: clamp(6rem, 13vw, 11rem);
     }
-    .footer-links a {
-      color: var(--mid);
-      text-decoration: none;
-      font-size: 0.85rem;
-      transition: color 0.2s;
+    .sf-logo { display: block; line-height: 0; }
+    .sf-logo img { height: 64px; width: auto; display: block; filter: brightness(0) invert(1); }
+    .sf-links { display: flex; flex-wrap: wrap; gap: 0.7rem 2rem; justify-content: center; }
+    .sf-links a { color: rgba(253,234,173,0.82); text-decoration: none; font-weight: 500; font-size: 0.95rem; transition: color 0.2s; }
+    .sf-links a:hover { color: #fff; }
+    .sf-contact { display: flex; flex-wrap: wrap; gap: 0.8rem 1.4rem; align-items: center; justify-content: center; }
+    .sf-cta {
+      display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1.5rem; border-radius: 999px;
+      background: var(--bg); color: var(--fg); font-weight: 600; font-size: 0.95rem; text-decoration: none;
+      transition: transform 0.25s var(--ease), background 0.25s;
     }
-    .footer-links a:hover { color: var(--fg); }
-    .footer-copy { font-size: 0.78rem; color: var(--mid); }
+    .sf-cta:hover { transform: translateY(-2px); background: #fff; }
+    .sf-copy { font-size: 0.8rem; color: rgba(253,234,173,0.6); }
+    .sf-mark {
+      position: absolute; left: 50%; bottom: -0.16em; transform: translateX(-50%); z-index: 0;
+      font-weight: 800; font-size: clamp(3.4rem, 14.2vw, 15rem); letter-spacing: -0.05em; line-height: 0.8;
+      color: rgba(255,255,255,0.07); white-space: nowrap; pointer-events: none; user-select: none;
+    }
+    /* floating call to action */
+    .fab-cta {
+      position: fixed; z-index: 90;
+      right: max(1rem, env(safe-area-inset-right, 0px)); bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+      display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.95rem 1.4rem; border-radius: 999px;
+      background: var(--fg); color: var(--bg); font-weight: 600; font-size: 0.95rem; text-decoration: none;
+      box-shadow: 0 16px 34px -12px rgba(124,15,39,0.55);
+      opacity: 0; transform: translateY(14px); pointer-events: none;
+      transition: opacity 0.35s var(--ease), transform 0.35s var(--ease), background 0.25s;
+    }
+    .fab-cta.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+    .fab-cta:hover { background: #5d0b1d; }
+    .fab-cta:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    @media (max-width: 600px) { .fab-cta { padding: 0.85rem 1.15rem; font-size: 0.88rem; } .site-footer { border-radius: 28px 28px 0 0; padding-top: 4rem; } }
+    @media (prefers-reduced-motion: reduce) { .fab-cta, .sf-cta { transition: none; } }
 
     /* ── REVEAL UTILITY ───────────────────── */
     .js-ready .reveal { opacity: 0; transform: translateY(36px); }
@@ -1060,8 +1112,6 @@
       .process-steps { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
       .process-steps::before { display: none; }
       .test-grid { grid-template-columns: 1fr; }
-      footer { flex-direction: column; gap: 1.5rem; text-align: center; }
-      .footer-links { flex-wrap: wrap; justify-content: center; }
     }
     @media (max-width: 600px) {
       .process-steps { grid-template-columns: 1fr; }
@@ -1576,6 +1626,26 @@
         </div>
       </div>
     </div>
+
+    <div class="t-card t-card--wide reveal">
+      <div>
+        <div class="t-source">Avis Google</div>
+        <img class="t-logo" src="assets/clients/villa-dunois.png" alt="La Villa Dunois" loading="lazy" />
+        <div class="t-name">La Villa Dunois</div>
+        <div class="t-role">Client depuis plus d'un an</div>
+      </div>
+      <div class="t-right">
+      <div class="t-body" id="avis-villa-dunois">
+        <p class="t-text">Prestacomm gère mes réseaux sociaux depuis plus d'une année maintenant.</p>
+        <p class="t-text">Lorick, Killian, Mathilde ... sont très réactif, à l’écoute et surtout capable de s’adapter à mes besoins avec une véritable approche « à la carte ». Les tournages et shootings se déroulent toujours dans une excellente ambiance, avec beaucoup de bonne humeur et de rires, ce qui rend les moments de création particulièrement agréables.</p>
+        <p class="t-text">J’apprécie également leur disponibilité et leur implication : ils n’hésitent pas à être présent lors d’événements ponctuels pour capturer les moments importants et créer du contenu authentique.</p>
+        <p class="t-text">Et surtout, un excellent rapport qualité-prix, loin des tarifs souvent exorbitants de certaines agences.</p>
+        <p class="t-text">Un accompagnement professionnel, humain et efficace. Je suis vraiment satisfait qu'il soit venu frapper à ma porte et me proposer une collab.</p>
+        <p class="t-text">Pour te faire une idée du résultat, vas jeter un œil à mon Instagram… (lavilladunois) Et n’hésitez pas à t' abonner ! 😊</p>
+        <p class="t-text"><strong>Je recommande sans hésiter !</strong></p>
+      </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1835,17 +1905,26 @@
 </section>
 
 <!-- ── FOOTER ─────────────────────────────────── -->
-<footer>
-  <a href="#" class="footer-logo" aria-label="Prestacomm"><img src="assets/logo.png" alt="Prestacomm" /></a>
-  <ul class="footer-links">
-    <li><a href="#services">Services</a></li>
-    <li><a href="#gallery">Réalisations</a></li>
-    <li><a href="#process">Méthode</a></li>
-    <li><a href="#testimonials">Clients</a></li>
-    <li><a href="https://prestacomm.fr" target="_blank" rel="noopener">Site web</a></li>
-  </ul>
-  <p class="footer-copy">© 2025 Prestacomm. Tous droits réservés.</p>
+<footer class="site-footer">
+  <div class="sf-inner">
+    <a href="#" class="sf-logo" aria-label="Prestacomm, accueil"><img src="assets/logo.png" alt="Prestacomm" /></a>
+    <nav class="sf-links" aria-label="Pied de page">
+      <a href="index.html">Accueil</a>
+      <a href="#services">Services</a>
+      <a href="portfolio.html">Réalisations</a>
+      <a href="#process">Méthode</a>
+      <a href="#testimonials">Avis clients</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="sf-contact">
+      <a class="sf-cta" href="#booking">Nous contacter <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <p class="sf-copy">© 2026 Prestacomm. Tous droits réservés.</p>
+  </div>
+  <div class="sf-mark" aria-hidden="true">PRESTACOMM</div>
 </footer>
+
+<a href="#booking" class="fab-cta" id="fab">Prendre un rendez-vous <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 
 <!-- ── SCRIPTS ────────────────────────────────── -->
 <script>
@@ -2164,6 +2243,42 @@ window.addEventListener('load', () => {
     opacity: 0, y: 40, duration: 0.7, ease: 'power3.out', stagger: 0.14,
   });
 });
+
+/* Floating call to action: appears after the first screen, hides near the booking section and the footer */
+(function() {
+  const fab = document.getElementById('fab');
+  if (!fab) return;
+  let past = false, near = false;
+  const update = () => fab.classList.toggle('is-visible', past && !near);
+  window.addEventListener('scroll', () => { past = window.scrollY > 700; update(); }, { passive: true });
+  past = window.scrollY > 700; update();
+  if ('IntersectionObserver' in window) {
+    const hide = new Set();
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => e.isIntersecting ? hide.add(e.target) : hide.delete(e.target));
+      near = hide.size > 0; update();
+    });
+    document.querySelectorAll('#booking, .site-footer, .pf-cta').forEach(el => io.observe(el));
+  }
+})();
+
+/* Long review: fold it, keep the full text one click away */
+(function() {
+  const card = document.querySelector('.t-card--wide');
+  const body = card && card.querySelector('.t-body');
+  if (!body) return;
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 't-more';
+  btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', body.id);
+  btn.textContent = "Lire l'avis complet";
+  card.classList.add('is-collapsible');
+  body.parentElement.appendChild(btn);
+  btn.addEventListener('click', () => {
+    const open = card.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', String(open));
+    btn.textContent = open ? "Réduire l'avis" : "Lire l'avis complet";
+  });
+})();
 
 /* Intent card interaction */
 (function() {
