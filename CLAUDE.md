@@ -51,7 +51,7 @@ There is no pricing section and no platform marquee anymore (both were removed o
 
 ## Footer and floating button
 
-The footer is a brand-colour band (`.site-footer`: white logo via CSS filter, links, "Nous contacter" button, prestacomm.fr link, copyright) followed by a floating "Prendre un rendez-vous" button (`#fab`, shown after the first screen, hidden near `#booking`, `.pf-cta` and the footer). Both pages carry the same markup. The footer has no social-media icons or legal links yet: they need the real account URLs and the legal pages (mentions légales, etc.).
+The footer is a brand-colour band (`.site-footer`: white logo via CSS filter, links, "Nous contacter" button, giant `PRESTACOMM` watermark `.sf-mark`) followed by a floating "Prendre un rendez-vous" button (`#fab`, shown after the first screen, hidden near `#booking`, `.pf-cta` and the footer). Both pages carry the same markup. The footer has no social-media icons or legal links yet: they need the real account URLs and the legal pages (mentions légales, etc.).
 
 ## Portfolio page
 
