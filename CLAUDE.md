@@ -59,7 +59,7 @@ The footer is a brand-colour band (`.site-footer`: white logo via CSS filter, li
 
 ## Vidéos (« En vidéo »)
 
-Bloc `.vid-block` présent sur l'accueil (sous le carrousel de `#gallery`) et sur `portfolio.html` (au-dessus de la grille) : lecteur vertical 9:16 à gauche, liste de vidéos à droite (`.vid-item`, `data-src`, `data-poster`). Un clic change la vidéo. Pour en ajouter une : mettre le mp4 (720x1280, H.264, quelques Mo) et son affiche jpg dans `assets/videos/`, puis ajouter un `<li>` dans la liste, **dans les deux pages**. Encodage utilisé : `ffmpeg -vf scale=720:1280 -c:v libx264 -crf 31 -maxrate 2200k -c:a aac -b:a 80k -movflags +faststart`.
+Bloc `.vid-block` présent sur l'accueil (sous le carrousel de `#gallery`) et sur `portfolio.html` (au-dessus de la grille), inspiré du portfolio d'Agence Short : titre centré, puis grille de cartes verticales 9:16 (`.vid-card`, 4 colonnes, 2 sur mobile) avec pastille du client en haut à gauche (`.vid-tag`), titre + durée en bas et bouton rond « lecture » (`.vid-play`). Un clic lance la vidéo dans la carte (contrôles natifs), les autres s'arrêtent. Pour en ajouter une : mettre le mp4 (720x1280, H.264, quelques Mo) et son affiche jpg dans `assets/videos/`, puis copier un `<article class="vid-card">` dans `.vid-grid`, **dans les deux pages**. Encodage utilisé : `ffmpeg -vf scale=720:1280 -c:v libx264 -crf 31 -maxrate 2200k -c:a aac -b:a 80k -movflags +faststart`.
 
 ## Key JS patterns
 
