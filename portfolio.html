@@ -1236,19 +1236,8 @@
     .pf-back { display: flex; width: fit-content; align-items: center; gap: 0.5rem; margin: 0 auto 1.6rem; padding: 0.5rem 1rem; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--fg); font-weight: 600; font-size: 0.85rem; text-decoration: none; transition: background 0.25s, color 0.25s; }
     .pf-back:hover { background: var(--fg); color: var(--bg); }
     .pf-hero-ctas { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; }
-    .pf-filters { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; padding: 2.5rem 5vw 2rem; }
-    .pf-chip {
-      font: inherit; font-weight: 600; font-size: 0.88rem; letter-spacing: -0.01em;
-      padding: 0.55rem 1.15rem; border-radius: 999px;
-      border: 1px solid var(--border); background: #fff; color: var(--fg); cursor: pointer;
-      transition: background 0.25s, color 0.25s, border-color 0.25s;
-    }
-    .pf-chip:hover { border-color: var(--fg); }
-    .pf-chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
-    .pf-chip:focus-visible, .pf-item:focus-visible, .lb button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-    .pf-count { color: var(--mid); font-weight: 500; margin-left: 0.35rem; font-variant-numeric: tabular-nums; }
-    .pf-chip[aria-pressed="true"] .pf-count { color: rgba(250,248,245,0.7); }
-    .pf-wrap { padding: 0 5vw 6rem; }
+    .pf-item:focus-visible, .lb button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .pf-wrap { padding: 2.5rem 5vw 6rem; }
     .pf-grid { columns: 3; column-gap: 1rem; max-width: 1300px; margin: 0 auto; }
     .pf-item {
       display: block; width: 100%; position: relative; overflow: hidden;
@@ -1360,13 +1349,6 @@
 </header>
 
 <main>
-  <div class="pf-filters" role="group" aria-label="Filtrer les réalisations">
-      <button type="button" class="pf-chip" data-filter="tout" aria-pressed="true">Tout<span class="pf-count">6</span></button>
-      <button type="button" class="pf-chip" data-filter="produit" aria-pressed="false">Produits<span class="pf-count">3</span></button>
-      <button type="button" class="pf-chip" data-filter="exterieur" aria-pressed="false">Extérieur<span class="pf-count">1</span></button>
-      <button type="button" class="pf-chip" data-filter="evenement" aria-pressed="false">Événements<span class="pf-count">2</span></button>
-  </div>
-
   <section class="pf-wrap" aria-label="Réalisations">
     <div class="pf-grid">
       <button type="button" class="pf-item" data-cat="produit" data-title="Foie Gras Quillot" data-sub="Shooting produit · Direction artistique">
@@ -1475,9 +1457,8 @@
 
 
 <script>
-/* Lightbox + filters work without GSAP; GSAP only adds the entrance animations. */
+/* Lightbox works without GSAP; GSAP only adds the entrance animations. */
 (function () {
-  const chips = Array.from(document.querySelectorAll('.pf-chip'));
   const items = Array.from(document.querySelectorAll('.pf-item'));
   const lb = document.getElementById('lb');
   const media = document.getElementById('lbMedia');
@@ -1487,15 +1468,6 @@
   let current = -1, opener = null;
 
   const visible = () => items.filter(el => !el.hidden);
-
-  chips.forEach(chip => chip.addEventListener('click', () => {
-    chips.forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
-    const f = chip.dataset.filter;
-    items.forEach(el => { el.hidden = !(f === 'tout' || el.dataset.cat === f); });
-    if (window.gsap && !reduce) {
-      gsap.fromTo(visible(), { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.05, ease: 'power3.out', clearProps: 'opacity,transform' });
-    }
-  }));
 
   /* optional video: add data-video="assets/gallery/xxx.mp4" or data-youtube="VIDEO_ID" to a .pf-item */
   const render = el => {
@@ -1589,7 +1561,6 @@ window.addEventListener('load', () => {
   if (reduce) return;
 
   gsap.from('.pf-hero > *', { y: 28, opacity: 0, duration: 0.7, stagger: 0.09, ease: 'power3.out', delay: 0.1 });
-  gsap.from('.pf-filters', { y: 16, opacity: 0, duration: 0.6, delay: 0.5, ease: 'power3.out' });
   gsap.from('.pf-item', {
     scrollTrigger: { trigger: '.pf-grid', start: 'top 85%', once: true },
     y: 40, opacity: 0, duration: 0.7, stagger: 0.08, ease: 'power3.out', clearProps: 'opacity,transform',
