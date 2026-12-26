@@ -312,6 +312,58 @@
     }
     @media (prefers-reduced-motion: reduce) { .logo-track { animation: none; } }
 
+    /* ── VIDÉOS (lecteur vertical + liste) ─── */
+    .vid-block {
+      display: grid;
+      grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+      gap: 3rem 5rem;
+      align-items: center;
+      max-width: 1000px;
+      margin: 5rem auto 0;
+    }
+    .vid-player {
+      position: relative;
+      aspect-ratio: 9 / 16;
+      width: 100%;
+      border-radius: var(--r-card);
+      overflow: hidden;
+      background: #1b1214;
+      box-shadow: 0 24px 60px rgba(124,15,39,0.18);
+    }
+    .vid-player video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: #1b1214; }
+    .vid-kicker { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.9rem; }
+    .vid-title { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.05; color: var(--fg); margin-bottom: 0.9rem; }
+    .vid-lead { color: var(--fg); opacity: 0.7; max-width: 42ch; margin-bottom: 1.8rem; }
+    .vid-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+    .vid-item {
+      all: unset;
+      box-sizing: border-box;
+      display: grid;
+      grid-template-columns: 2.2rem 1fr auto;
+      gap: 1rem;
+      align-items: center;
+      width: 100%;
+      padding: 1.15rem 0.6rem;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      color: var(--fg);
+      transition: background 0.3s, padding 0.3s;
+    }
+    .vid-item:hover { background: rgba(124,15,39,0.04); padding-left: 1rem; }
+    .vid-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .vid-n { font-size: 0.8rem; font-weight: 600; opacity: 0.45; font-variant-numeric: lining-nums; }
+    .vid-t b { display: block; font-weight: 600; font-size: 1.02rem; }
+    .vid-t i { display: block; font-style: normal; font-size: 0.88rem; opacity: 0.65; margin-top: 0.15rem; }
+    .vid-d { font-size: 0.85rem; font-weight: 600; font-variant-numeric: lining-nums; opacity: 0.8; }
+    .vid-item.is-active { background: var(--coral-wash); }
+    .vid-item.is-active .vid-n { opacity: 1; color: var(--gold); }
+    @media (max-width: 800px) {
+      .vid-block { grid-template-columns: 1fr; gap: 2rem; margin-top: 3.5rem; }
+      .vid-player { max-width: 300px; margin: 0 auto; }
+    }
+
+    .pf-videos .vid-block { margin-top: 1rem; }
+
     /* ── STATS ────────────────────────────── */
     #stats { padding: 7rem 5vw 1rem; }
     .stats-head { text-align: center; margin-bottom: 3.5rem; }
@@ -1352,6 +1404,25 @@
 </header>
 
 <main>
+  <section class="pf-videos" aria-label="Vidéos" style="padding:1rem 5vw 0;">
+    <div class="vid-block" data-vid-block>
+      <div class="vid-player">
+        <video controls playsinline preload="none" poster="assets/videos/tuilerie-jpo.jpg" src="assets/videos/tuilerie-jpo.mp4"></video>
+      </div>
+      <div class="vid-side">
+        <div class="vid-kicker">En vidéo</div>
+        <h3 class="vid-title">Nos tournages en images</h3>
+        <p class="vid-lead">Des formats verticaux pensés pour les réseaux. Choisissez une vidéo pour la lancer.</p>
+        <ul class="vid-list">
+          <li><button type="button" class="vid-item is-active" aria-pressed="true" data-src="assets/videos/tuilerie-jpo.mp4" data-poster="assets/videos/tuilerie-jpo.jpg"><span class="vid-n">01</span><span class="vid-t"><b>Tuilerie de la Bretêche</b><i>Journée portes ouvertes</i></span><span class="vid-d">0:41</span></button></li>
+          <li><button type="button" class="vid-item" aria-pressed="false" data-src="assets/videos/oree-des-chenes.mp4" data-poster="assets/videos/oree-des-chenes.jpg"><span class="vid-n">02</span><span class="vid-t"><b>L'Orée des Chênes</b><i>L'expérience hôtel restaurant</i></span><span class="vid-d">0:27</span></button></li>
+          <li><button type="button" class="vid-item" aria-pressed="false" data-src="assets/videos/reel-dordogne.mp4" data-poster="assets/videos/reel-dordogne.jpg"><span class="vid-n">03</span><span class="vid-t"><b>Reportage en Dordogne</b><i>Reel · Sur place</i></span><span class="vid-d">0:44</span></button></li>
+          <li><button type="button" class="vid-item" aria-pressed="false" data-src="assets/videos/savonnerie-commande.mp4" data-poster="assets/videos/savonnerie-commande.jpg"><span class="vid-n">04</span><span class="vid-t"><b>La Savonnerie de Bordeaux</b><i>Préparation de la commande</i></span><span class="vid-d">1:31</span></button></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section class="pf-wrap" aria-label="Réalisations">
     <div class="pf-grid">
       <button type="button" class="pf-item" data-cat="produit" data-title="Foie Gras Quillot" data-sub="Shooting produit · Direction artistique">
@@ -1571,6 +1642,26 @@ window.addEventListener('load', () => {
     y: 40, opacity: 0, duration: 0.7, stagger: 0.08, ease: 'power3.out', clearProps: 'opacity,transform',
   });
 });
+</script>
+<script>
+(function () {
+  document.querySelectorAll('[data-vid-block]').forEach(function (block) {
+    var video = block.querySelector('video');
+    var items = Array.prototype.slice.call(block.querySelectorAll('.vid-item'));
+    items.forEach(function (item) {
+      item.addEventListener('click', function () {
+        if (item.classList.contains('is-active')) { if (video.paused) { video.play(); } else { video.pause(); } return; }
+        items.forEach(function (x) { x.classList.remove('is-active'); x.setAttribute('aria-pressed', 'false'); });
+        item.classList.add('is-active'); item.setAttribute('aria-pressed', 'true');
+        video.pause();
+        video.poster = item.dataset.poster;
+        video.src = item.dataset.src;
+        video.load();
+        var p = video.play(); if (p && p.catch) p.catch(function () {});
+      });
+    });
+  });
+})();
 </script>
 </body>
 </html>

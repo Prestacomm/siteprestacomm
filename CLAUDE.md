@@ -57,6 +57,10 @@ The footer is a brand-colour band (`.site-footer`: white logo via CSS filter, li
 
 **`portfolio.html`** is a second static page ("Nos réalisations": hero, masonry grid of photos, lightbox, client logo slider, closing CTA). It is generated from `index.html` by copying its whole `<style>` block (so the brand tokens and shared components are identical) plus a page-specific CSS block at the end. **If you change brand tokens, the nav, the footer or the logo slider in `index.html`, apply the same change in `portfolio.html`.** Add a project by adding a `<button class="pf-item" data-title="…" data-sub="…">` with an `<img>`; add `data-video="assets/gallery/clip.mp4"` (short mp4) or `data-youtube="VIDEO_ID"` to open a video in the lightbox instead of the photo. The home page links to it from the gallery section.
 
+## Vidéos (« En vidéo »)
+
+Bloc `.vid-block` présent sur l'accueil (sous le carrousel de `#gallery`) et sur `portfolio.html` (au-dessus de la grille) : lecteur vertical 9:16 à gauche, liste de vidéos à droite (`.vid-item`, `data-src`, `data-poster`). Un clic change la vidéo. Pour en ajouter une : mettre le mp4 (720x1280, H.264, quelques Mo) et son affiche jpg dans `assets/videos/`, puis ajouter un `<li>` dans la liste, **dans les deux pages**. Encodage utilisé : `ffmpeg -vf scale=720:1280 -c:v libx264 -crf 31 -maxrate 2200k -c:a aac -b:a 80k -movflags +faststart`.
+
 ## Key JS patterns
 
 - **`.js-ready .reveal`** — elements start visible; GSAP hides them (`opacity:0, y:36px`) only after `js-ready` is added to `<html>`. Always test with a real server, not `file://`.
