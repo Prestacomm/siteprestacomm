@@ -319,8 +319,9 @@
     .vid-title { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.05; color: var(--fg); margin-bottom: 0.9rem; }
     .vid-title em { font-style: italic; color: var(--gold); }
     .vid-lead { color: var(--fg); opacity: 0.7; max-width: 46ch; margin: 0 auto; }
-    .vid-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+    .vid-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem; }
     .vid-card {
+      flex: 0 0 calc((100% - 3 * 1.25rem) / 4);
       position: relative;
       aspect-ratio: 9 / 16;
       border-radius: 22px;
@@ -374,7 +375,8 @@
     .vid-card.is-playing::after, .vid-card.is-playing .vid-tag, .vid-card.is-playing .vid-info { opacity: 0; pointer-events: none; }
     .vid-card.is-playing:hover { translate: 0 0; }
     @media (max-width: 960px) {
-      .vid-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
+      .vid-grid { gap: 0.9rem; }
+      .vid-card { flex-basis: calc((100% - 0.9rem) / 2); }
       .vid-block { margin-top: 3.5rem; }
     }
     @media (max-width: 480px) {
@@ -1456,6 +1458,18 @@
           <span class="vid-tag">La Savonnerie de Bordeaux</span>
           <div class="vid-info">Préparation de la commande<span>1:31</span></div>
           <button type="button" class="vid-play" aria-label="Lire la vidéo : La Savonnerie de Bordeaux, Préparation de la commande"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></i></button>
+        </article>
+        <article class="vid-card">
+          <video playsinline preload="none" poster="assets/videos/astuces-albert.jpg" src="assets/videos/astuces-albert.mp4"></video>
+          <span class="vid-tag">Les astuces d'Albert</span>
+          <div class="vid-info">Astuce lave-vaisselle<span>0:20</span></div>
+          <button type="button" class="vid-play" aria-label="Lire la vidéo : Les astuces d'Albert, Astuce lave-vaisselle"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></i></button>
+        </article>
+        <article class="vid-card">
+          <video playsinline preload="none" poster="assets/videos/cocktails-bar.jpg" src="assets/videos/cocktails-bar.mp4"></video>
+          <span class="vid-tag">Bar et cocktails</span>
+          <div class="vid-info">Préparation de cocktails<span>0:18</span></div>
+          <button type="button" class="vid-play" aria-label="Lire la vidéo : Bar et cocktails, Préparation de cocktails"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></i></button>
         </article>
       </div>
     </div>
