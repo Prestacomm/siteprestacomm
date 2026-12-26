@@ -294,6 +294,9 @@
     }
     .logo-card:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(124,15,39,0.14); }
     .logo-card img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+    /* Logos clients : gris uniforme (couleur d'origine non affichée) */
+    .logo-card img { filter: grayscale(1) brightness(.9) contrast(1.5); }
+    .logo-card img.logo-inv { filter: brightness(0) invert(.18); }
     .logo-card--dark { background: var(--fg); border-color: transparent; }
     .logo-card--tall { padding: 0.4rem 1rem; }
     .logo-card--cover { padding: 0; overflow: hidden; border-color: transparent; }
@@ -1291,31 +1294,33 @@
     <div class="logo-slider">
       <div class="logo-track">
       <div class="logo-card"><img src="assets/clients/villa-dunois.png" alt="La Villa Dunois" loading="lazy" /></div>
-      <div class="logo-card logo-card--dark logo-card--tall"><img src="assets/clients/manoir-laroque-delprat.png" alt="Manoir de Laroque Delprat" loading="lazy" /></div>
+      <div class="logo-card logo-card--tall"><img src="assets/clients/manoir-laroque-delprat.png" alt="Manoir de Laroque Delprat" loading="lazy" /></div>
       <div class="logo-card logo-card--tall"><img src="assets/clients/foie-gras-quillot.png" alt="Foie Gras Quillot" loading="lazy" /></div>
       <div class="logo-card"><img src="assets/clients/hotel-porte-brunet.png" alt="Hôtel Porte Brunet" loading="lazy" /></div>
       <div class="logo-card"><img src="assets/clients/oree-des-chenes.png" alt="L'Orée des Chênes" loading="lazy" /></div>
       <div class="logo-card"><img src="assets/clients/entracte.svg" alt="L'Entracte" loading="lazy" /></div>
       <div class="logo-card"><img src="assets/clients/ixina.svg" alt="Ixina" loading="lazy" /></div>
       <div class="logo-card"><img src="assets/clients/tuilerie-breteche.png" alt="Tuilerie de la Bretêche" loading="lazy" /></div>
-      <div class="logo-card logo-card--dark"><img src="assets/clients/atelier-du-fitness.png" alt="Atelier du Fitness" loading="lazy" /></div>
+      <div class="logo-card"><img class="logo-inv" src="assets/clients/atelier-du-fitness.png" alt="Atelier du Fitness" loading="lazy" /></div>
       <div class="logo-card logo-card--tall"><img src="assets/clients/savonnerie-de-bordeaux.png" alt="La Savonnerie de Bordeaux" loading="lazy" /></div>
       <div class="logo-card logo-card--tall"><img src="assets/clients/au-comptoir-de-sophie.png" alt="Au comptoir de Sophie" loading="lazy" /></div>
       <div class="logo-card logo-card--cover"><img src="assets/clients/stim-wave.png" alt="Stim Wave" loading="lazy" /></div>
       <div class="logo-card"><img src="assets/clients/epicerie-du-chateau.png" alt="L'Épicerie du Château" loading="lazy" /></div>
+      <div class="logo-card logo-card--tall"><img src="assets/clients/justin-cafe.png" alt="Justin Café" loading="lazy" /></div>
       <div class="logo-card" aria-hidden="true"><img src="assets/clients/villa-dunois.png" alt="" loading="lazy" /></div>
-      <div class="logo-card logo-card--dark logo-card--tall" aria-hidden="true"><img src="assets/clients/manoir-laroque-delprat.png" alt="" loading="lazy" /></div>
+      <div class="logo-card logo-card--tall" aria-hidden="true"><img src="assets/clients/manoir-laroque-delprat.png" alt="" loading="lazy" /></div>
       <div class="logo-card logo-card--tall" aria-hidden="true"><img src="assets/clients/foie-gras-quillot.png" alt="" loading="lazy" /></div>
       <div class="logo-card" aria-hidden="true"><img src="assets/clients/hotel-porte-brunet.png" alt="" loading="lazy" /></div>
       <div class="logo-card" aria-hidden="true"><img src="assets/clients/oree-des-chenes.png" alt="" loading="lazy" /></div>
       <div class="logo-card" aria-hidden="true"><img src="assets/clients/entracte.svg" alt="" loading="lazy" /></div>
       <div class="logo-card" aria-hidden="true"><img src="assets/clients/ixina.svg" alt="" loading="lazy" /></div>
       <div class="logo-card" aria-hidden="true"><img src="assets/clients/tuilerie-breteche.png" alt="" loading="lazy" /></div>
-      <div class="logo-card logo-card--dark" aria-hidden="true"><img src="assets/clients/atelier-du-fitness.png" alt="" loading="lazy" /></div>
+      <div class="logo-card" aria-hidden="true"><img class="logo-inv" src="assets/clients/atelier-du-fitness.png" alt="" loading="lazy" /></div>
       <div class="logo-card logo-card--tall" aria-hidden="true"><img src="assets/clients/savonnerie-de-bordeaux.png" alt="" loading="lazy" /></div>
       <div class="logo-card logo-card--tall" aria-hidden="true"><img src="assets/clients/au-comptoir-de-sophie.png" alt="" loading="lazy" /></div>
       <div class="logo-card logo-card--cover" aria-hidden="true"><img src="assets/clients/stim-wave.png" alt="" loading="lazy" /></div>
       <div class="logo-card" aria-hidden="true"><img src="assets/clients/epicerie-du-chateau.png" alt="" loading="lazy" /></div>
+      <div class="logo-card logo-card--tall" aria-hidden="true"><img src="assets/clients/justin-cafe.png" alt="" loading="lazy" /></div>
       </div>
     </div>
   </div>
@@ -1585,48 +1590,6 @@
   </div>
 
   <div class="test-grid">
-    <div class="t-card reveal">
-      <div class="t-stars">
-        <span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span>
-      </div>
-      <p class="t-text">"En 3 mois, notre restaurant a doublé ses réservations grâce à leur stratégie Instagram. Le contenu est magnifique et vraiment fidèle à notre identité."</p>
-      <div class="t-author">
-        <div class="t-avatar" aria-hidden="true">NF</div>
-        <div>
-          <div class="t-name">Nathalie Formentin</div>
-          <div class="t-role">Propriétaire, Le Bistrot de Margaux</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="t-card featured reveal">
-      <div class="t-stars">
-        <span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span>
-      </div>
-      <p class="t-text">"Ce qui m'a convaincu, c'est leur connaissance du marché local. Ils ne font pas du copier-coller — ils comprennent vraiment notre clientèle de proximité. Résultat : −38% sur notre coût par lead en 6 semaines seulement."</p>
-      <div class="t-author">
-        <div class="t-avatar" aria-hidden="true">KB</div>
-        <div>
-          <div class="t-name">Karim Boulahia</div>
-          <div class="t-role">Directeur, Immo & Co</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="t-card reveal">
-      <div class="t-stars">
-        <span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span>
-      </div>
-      <p class="t-text">"Notre TikTok a explosé avec Prestacomm. 47k abonnés en 4 mois. On n'y croyait pas, mais les chiffres sont là."</p>
-      <div class="t-author">
-        <div class="t-avatar" aria-hidden="true">BA</div>
-        <div>
-          <div class="t-name">Bérénice Auriol</div>
-          <div class="t-role">Fondatrice, Atelier Bérénice</div>
-        </div>
-      </div>
-    </div>
-
     <div class="t-card t-card--wide reveal">
       <div>
         <div class="t-source">Avis Google</div>
