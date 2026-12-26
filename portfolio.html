@@ -312,57 +312,78 @@
     }
     @media (prefers-reduced-motion: reduce) { .logo-track { animation: none; } }
 
-    /* ── VIDÉOS (lecteur vertical + liste) ─── */
-    .vid-block {
-      display: grid;
-      grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
-      gap: 3rem 5rem;
-      align-items: center;
-      max-width: 1000px;
-      margin: 5rem auto 0;
-    }
-    .vid-player {
+    /* ── VIDÉOS (grille de cartes verticales) ─── */
+    .vid-block { max-width: 1240px; margin: 5rem auto 0; }
+    .vid-head { text-align: center; margin-bottom: 2.6rem; }
+    .vid-kicker { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.9rem; }
+    .vid-title { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.05; color: var(--fg); margin-bottom: 0.9rem; }
+    .vid-title em { font-style: italic; color: var(--gold); }
+    .vid-lead { color: var(--fg); opacity: 0.7; max-width: 46ch; margin: 0 auto; }
+    .vid-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+    .vid-card {
       position: relative;
       aspect-ratio: 9 / 16;
-      width: 100%;
-      border-radius: var(--r-card);
+      border-radius: 22px;
       overflow: hidden;
       background: #1b1214;
-      box-shadow: 0 24px 60px rgba(124,15,39,0.18);
-    }
-    .vid-player video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: #1b1214; }
-    .vid-kicker { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.9rem; }
-    .vid-title { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.05; color: var(--fg); margin-bottom: 0.9rem; }
-    .vid-lead { color: var(--fg); opacity: 0.7; max-width: 42ch; margin-bottom: 1.8rem; }
-    .vid-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
-    .vid-item {
-      all: unset;
-      box-sizing: border-box;
-      display: grid;
-      grid-template-columns: 2.2rem 1fr auto;
-      gap: 1rem;
-      align-items: center;
-      width: 100%;
-      padding: 1.15rem 0.6rem;
-      border-bottom: 1px solid var(--border);
+      box-shadow: 0 18px 44px rgba(124,15,39,0.16);
       cursor: pointer;
-      color: var(--fg);
-      transition: background 0.3s, padding 0.3s;
+      isolation: isolate;
+      transition: translate 0.45s cubic-bezier(.2,.7,.2,1), box-shadow 0.45s;
     }
-    .vid-item:hover { background: rgba(124,15,39,0.04); padding-left: 1rem; }
-    .vid-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .vid-n { font-size: 0.8rem; font-weight: 600; opacity: 0.45; font-variant-numeric: lining-nums; }
-    .vid-t b { display: block; font-weight: 600; font-size: 1.02rem; }
-    .vid-t i { display: block; font-style: normal; font-size: 0.88rem; opacity: 0.65; margin-top: 0.15rem; }
-    .vid-d { font-size: 0.85rem; font-weight: 600; font-variant-numeric: lining-nums; opacity: 0.8; }
-    .vid-item.is-active { background: var(--coral-wash); }
-    .vid-item.is-active .vid-n { opacity: 1; color: var(--gold); }
-    @media (max-width: 800px) {
-      .vid-block { grid-template-columns: 1fr; gap: 2rem; margin-top: 3.5rem; }
-      .vid-player { max-width: 300px; margin: 0 auto; }
+    .vid-card:hover { translate: 0 -6px; box-shadow: 0 28px 60px rgba(124,15,39,0.24); }
+    .vid-card video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: #1b1214; }
+    .vid-card::after {
+      content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: linear-gradient(to top, rgba(27,18,20,0.78) 0%, rgba(27,18,20,0) 42%, rgba(27,18,20,0) 78%, rgba(27,18,20,0.28) 100%);
+      transition: opacity 0.3s;
     }
-
-    .pf-videos .vid-block { margin-top: 1rem; }
+    .vid-tag {
+      position: absolute; z-index: 2; top: 0.9rem; left: 0.9rem; max-width: calc(100% - 1.8rem);
+      padding: 0.42rem 0.85rem; border-radius: 999px;
+      background: #fff; color: var(--fg);
+      font-size: 0.78rem; font-weight: 600; line-height: 1.2;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      transition: opacity 0.3s;
+    }
+    .vid-info {
+      position: absolute; z-index: 2; left: 1rem; right: 1rem; bottom: 4.6rem;
+      color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,0.35);
+      font-size: 0.95rem; font-weight: 600; line-height: 1.25;
+      transition: opacity 0.3s;
+    }
+    .vid-info span { display: block; margin-top: 0.25rem; font-size: 0.8rem; font-weight: 500; opacity: 0.85; font-variant-numeric: lining-nums; }
+    .vid-play {
+      all: unset; box-sizing: border-box;
+      position: absolute; z-index: 3; left: 0; top: 0; width: 100%; height: 100%;
+      cursor: pointer;
+    }
+    .vid-play i {
+      position: absolute; left: 1rem; bottom: 1rem;
+      width: 52px; height: 52px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: var(--fg); color: #fff;
+      box-shadow: 0 6px 18px rgba(124,15,39,0.45);
+      transition: scale 0.3s cubic-bezier(.2,.7,.2,1), background 0.3s;
+    }
+    .vid-play i svg { width: 20px; height: 20px; margin-left: 2px; fill: currentColor; }
+    .vid-card:hover .vid-play i { scale: 1.1; background: var(--gold); }
+    .vid-play:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; border-radius: 22px; }
+    .vid-card.is-playing .vid-play { display: none; }
+    .vid-card.is-playing::after, .vid-card.is-playing .vid-tag, .vid-card.is-playing .vid-info { opacity: 0; pointer-events: none; }
+    .vid-card.is-playing:hover { translate: 0 0; }
+    @media (max-width: 960px) {
+      .vid-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
+      .vid-block { margin-top: 3.5rem; }
+    }
+    @media (max-width: 480px) {
+      .vid-tag { top: 0.6rem; left: 0.6rem; font-size: 0.7rem; padding: 0.34rem 0.65rem; }
+      .vid-info { left: 0.75rem; right: 0.75rem; bottom: 4rem; font-size: 0.85rem; }
+      .vid-play i { width: 44px; height: 44px; left: 0.75rem; bottom: 0.75rem; }
+      .vid-play i svg { width: 17px; height: 17px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .vid-card, .vid-play i { transition: none; } }
 
     /* ── STATS ────────────────────────────── */
     #stats { padding: 7rem 5vw 1rem; }
@@ -1406,19 +1427,36 @@
 <main>
   <section class="pf-videos" aria-label="Vidéos" style="padding:1rem 5vw 0;">
     <div class="vid-block" data-vid-block>
-      <div class="vid-player">
-        <video controls playsinline preload="none" poster="assets/videos/tuilerie-jpo.jpg" src="assets/videos/tuilerie-jpo.mp4"></video>
-      </div>
-      <div class="vid-side">
+      <div class="vid-head">
         <div class="vid-kicker">En vidéo</div>
-        <h3 class="vid-title">Nos tournages en images</h3>
-        <p class="vid-lead">Des formats verticaux pensés pour les réseaux. Choisissez une vidéo pour la lancer.</p>
-        <ul class="vid-list">
-          <li><button type="button" class="vid-item is-active" aria-pressed="true" data-src="assets/videos/tuilerie-jpo.mp4" data-poster="assets/videos/tuilerie-jpo.jpg"><span class="vid-n">01</span><span class="vid-t"><b>Tuilerie de la Bretêche</b><i>Journée portes ouvertes</i></span><span class="vid-d">0:41</span></button></li>
-          <li><button type="button" class="vid-item" aria-pressed="false" data-src="assets/videos/oree-des-chenes.mp4" data-poster="assets/videos/oree-des-chenes.jpg"><span class="vid-n">02</span><span class="vid-t"><b>L'Orée des Chênes</b><i>L'expérience hôtel restaurant</i></span><span class="vid-d">0:27</span></button></li>
-          <li><button type="button" class="vid-item" aria-pressed="false" data-src="assets/videos/reel-dordogne.mp4" data-poster="assets/videos/reel-dordogne.jpg"><span class="vid-n">03</span><span class="vid-t"><b>Reportage en Dordogne</b><i>Reel · Sur place</i></span><span class="vid-d">0:44</span></button></li>
-          <li><button type="button" class="vid-item" aria-pressed="false" data-src="assets/videos/savonnerie-commande.mp4" data-poster="assets/videos/savonnerie-commande.jpg"><span class="vid-n">04</span><span class="vid-t"><b>La Savonnerie de Bordeaux</b><i>Préparation de la commande</i></span><span class="vid-d">1:31</span></button></li>
-        </ul>
+        <h3 class="vid-title">Nos tournages <em>en images</em></h3>
+        <p class="vid-lead">Des formats verticaux pensés pour les réseaux sociaux. Touchez une vidéo pour la lancer.</p>
+      </div>
+      <div class="vid-grid">
+        <article class="vid-card">
+          <video playsinline preload="none" poster="assets/videos/tuilerie-jpo.jpg" src="assets/videos/tuilerie-jpo.mp4"></video>
+          <span class="vid-tag">Tuilerie de la Bretêche</span>
+          <div class="vid-info">Journée portes ouvertes<span>0:41</span></div>
+          <button type="button" class="vid-play" aria-label="Lire la vidéo : Tuilerie de la Bretêche, Journée portes ouvertes"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></i></button>
+        </article>
+        <article class="vid-card">
+          <video playsinline preload="none" poster="assets/videos/oree-des-chenes.jpg" src="assets/videos/oree-des-chenes.mp4"></video>
+          <span class="vid-tag">L'Orée des Chênes</span>
+          <div class="vid-info">L'expérience hôtel restaurant<span>0:27</span></div>
+          <button type="button" class="vid-play" aria-label="Lire la vidéo : L'Orée des Chênes, L'expérience hôtel restaurant"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></i></button>
+        </article>
+        <article class="vid-card">
+          <video playsinline preload="none" poster="assets/videos/reel-dordogne.jpg" src="assets/videos/reel-dordogne.mp4"></video>
+          <span class="vid-tag">Reportage en Dordogne</span>
+          <div class="vid-info">Reel · Sur place<span>0:44</span></div>
+          <button type="button" class="vid-play" aria-label="Lire la vidéo : Reportage en Dordogne, Reel · Sur place"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></i></button>
+        </article>
+        <article class="vid-card">
+          <video playsinline preload="none" poster="assets/videos/savonnerie-commande.jpg" src="assets/videos/savonnerie-commande.mp4"></video>
+          <span class="vid-tag">La Savonnerie de Bordeaux</span>
+          <div class="vid-info">Préparation de la commande<span>1:31</span></div>
+          <button type="button" class="vid-play" aria-label="Lire la vidéo : La Savonnerie de Bordeaux, Préparation de la commande"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></i></button>
+        </article>
       </div>
     </div>
   </section>
@@ -1646,19 +1684,20 @@ window.addEventListener('load', () => {
 <script>
 (function () {
   document.querySelectorAll('[data-vid-block]').forEach(function (block) {
-    var video = block.querySelector('video');
-    var items = Array.prototype.slice.call(block.querySelectorAll('.vid-item'));
-    items.forEach(function (item) {
-      item.addEventListener('click', function () {
-        if (item.classList.contains('is-active')) { if (video.paused) { video.play(); } else { video.pause(); } return; }
-        items.forEach(function (x) { x.classList.remove('is-active'); x.setAttribute('aria-pressed', 'false'); });
-        item.classList.add('is-active'); item.setAttribute('aria-pressed', 'true');
-        video.pause();
-        video.poster = item.dataset.poster;
-        video.src = item.dataset.src;
-        video.load();
-        var p = video.play(); if (p && p.catch) p.catch(function () {});
+    var cards = Array.prototype.slice.call(block.querySelectorAll('.vid-card'));
+    function stop(c) {
+      var v = c.querySelector('video');
+      v.pause(); v.controls = false; c.classList.remove('is-playing');
+    }
+    cards.forEach(function (card) {
+      var v = card.querySelector('video');
+      card.querySelector('.vid-play').addEventListener('click', function () {
+        cards.forEach(function (o) { if (o !== card) { stop(o); } });
+        card.classList.add('is-playing');
+        v.controls = true;
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
       });
+      v.addEventListener('ended', function () { v.currentTime = 0; v.controls = false; card.classList.remove('is-playing'); v.load(); });
     });
   });
 })();
