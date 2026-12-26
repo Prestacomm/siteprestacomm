@@ -371,9 +371,38 @@
     .vid-play i svg { width: 20px; height: 20px; margin-left: 2px; fill: currentColor; }
     .vid-card:hover .vid-play i { scale: 1.1; background: var(--gold); }
     .vid-play:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; border-radius: 22px; }
-    .vid-card.is-playing .vid-play { display: none; }
-    .vid-card.is-playing::after, .vid-card.is-playing .vid-tag, .vid-card.is-playing .vid-info { opacity: 0; pointer-events: none; }
-    .vid-card.is-playing:hover { translate: 0 0; }
+    .vid-modal {
+      position: fixed; inset: 0; z-index: 1000;
+      display: none; align-items: center; justify-content: center;
+      padding: 1rem;
+      background: rgba(27,18,20,0.78);
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    }
+    .vid-modal.is-open { display: flex; }
+    .vid-modal-box {
+      position: relative;
+      height: min(88vh, 920px);
+      aspect-ratio: 9 / 16;
+      max-width: 94vw;
+      border-radius: 22px; overflow: hidden;
+      background: #000;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    }
+    .vid-modal-box video { width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
+    .vid-modal-close {
+      all: unset; box-sizing: border-box; cursor: pointer;
+      position: absolute; top: 0.9rem; right: 0.9rem; z-index: 2;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.6rem 1.1rem; border-radius: 999px;
+      background: var(--fg); color: #fff;
+      font-size: 0.9rem; font-weight: 600;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+      transition: background 0.3s;
+    }
+    .vid-modal-close:hover { background: var(--gold); }
+    .vid-modal-close:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .vid-modal-close svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2.4; fill: none; stroke-linecap: round; }
+    body.vid-lock { overflow: hidden; }
     @media (max-width: 960px) {
       .vid-grid { gap: 0.9rem; }
       .vid-card { flex-basis: calc((100% - 0.9rem) / 2); }
@@ -1603,25 +1632,25 @@
       </div>
       <div class="vid-grid">
         <article class="vid-card">
-          <video playsinline preload="none" poster="assets/videos/oree-des-chenes.jpg" src="assets/videos/oree-des-chenes.mp4"></video>
+          <video muted loop playsinline preload="none" poster="assets/videos/oree-des-chenes.jpg" src="assets/videos/oree-des-chenes.mp4"></video>
           <span class="vid-tag">L'Orée des Chênes</span>
           <div class="vid-info">L'expérience hôtel restaurant<span>0:27</span></div>
           <button type="button" class="vid-play" aria-label="Lire la vidéo : L'Orée des Chênes, L'expérience hôtel restaurant"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></i></button>
         </article>
         <article class="vid-card">
-          <video playsinline preload="none" poster="assets/videos/reel-dordogne.jpg" src="assets/videos/reel-dordogne.mp4"></video>
+          <video muted loop playsinline preload="none" poster="assets/videos/reel-dordogne.jpg" src="assets/videos/reel-dordogne.mp4"></video>
           <span class="vid-tag">Reportage en Dordogne</span>
           <div class="vid-info">Reel · Sur place<span>0:44</span></div>
           <button type="button" class="vid-play" aria-label="Lire la vidéo : Reportage en Dordogne, Reel · Sur place"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></i></button>
         </article>
         <article class="vid-card">
-          <video playsinline preload="none" poster="assets/videos/savonnerie-commande.jpg" src="assets/videos/savonnerie-commande.mp4"></video>
+          <video muted loop playsinline preload="none" poster="assets/videos/savonnerie-commande.jpg" src="assets/videos/savonnerie-commande.mp4"></video>
           <span class="vid-tag">La Savonnerie de Bordeaux</span>
           <div class="vid-info">Préparation de la commande<span>1:31</span></div>
           <button type="button" class="vid-play" aria-label="Lire la vidéo : La Savonnerie de Bordeaux, Préparation de la commande"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></i></button>
         </article>
         <article class="vid-card">
-          <video playsinline preload="none" poster="assets/videos/cocktails-bar.jpg" src="assets/videos/cocktails-bar.mp4"></video>
+          <video muted loop playsinline preload="none" poster="assets/videos/cocktails-bar.jpg" src="assets/videos/cocktails-bar.mp4"></video>
           <span class="vid-tag">Bar et cocktails</span>
           <div class="vid-info">Préparation de cocktails<span>0:18</span></div>
           <button type="button" class="vid-play" aria-label="Lire la vidéo : Bar et cocktails, Préparation de cocktails"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></i></button>
@@ -2399,21 +2428,67 @@ window.addEventListener('load', () => {
 </script>
 <script>
 (function () {
-  document.querySelectorAll('[data-vid-block]').forEach(function (block) {
-    var cards = Array.prototype.slice.call(block.querySelectorAll('.vid-card'));
-    function stop(c) {
-      var v = c.querySelector('video');
-      v.pause(); v.controls = false; c.classList.remove('is-playing');
-    }
-    cards.forEach(function (card) {
+  var blocks = document.querySelectorAll('[data-vid-block]');
+  if (!blocks.length) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Aperçus : les cartes jouent en boucle, sans le son, quand elles sont visibles. */
+  var open = null;
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      var v = en.target;
+      if (en.isIntersecting && !open) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      else { v.pause(); }
+    });
+  }, { threshold: 0.35 }) : null;
+
+  /* Lecteur plein écran, avec le son. */
+  var modal = document.createElement('div');
+  modal.className = 'vid-modal';
+  modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-modal', 'true');
+  modal.setAttribute('aria-label', 'Lecteur vidéo');
+  modal.innerHTML = '<div class="vid-modal-box"><video controls playsinline></video>' +
+    '<button type="button" class="vid-modal-close">Fermer <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>';
+  document.body.appendChild(modal);
+  var mv = modal.querySelector('video');
+  var closeBtn = modal.querySelector('.vid-modal-close');
+  var lastBtn = null;
+
+  function openModal(card, btn) {
+    var v = card.querySelector('video');
+    open = card; lastBtn = btn;
+    document.querySelectorAll('.vid-card video').forEach(function (x) { x.pause(); });
+    mv.poster = v.getAttribute('poster') || '';
+    mv.src = v.getAttribute('src');
+    mv.muted = false; mv.volume = 1;
+    modal.classList.add('is-open');
+    document.body.classList.add('vid-lock');
+    var p = mv.play(); if (p && p.catch) p.catch(function () {});
+    closeBtn.focus();
+  }
+  function closeModal() {
+    if (!open) return;
+    mv.pause(); mv.removeAttribute('src'); mv.load();
+    modal.classList.remove('is-open');
+    document.body.classList.remove('vid-lock');
+    open = null;
+    if (lastBtn) lastBtn.focus();
+    document.querySelectorAll('.vid-card video').forEach(function (x) {
+      var r = x.getBoundingClientRect();
+      if (!reduce && r.bottom > 0 && r.top < innerHeight) { var p = x.play(); if (p && p.catch) p.catch(function () {}); }
+    });
+  }
+  closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+
+  blocks.forEach(function (block) {
+    block.querySelectorAll('.vid-card').forEach(function (card) {
       var v = card.querySelector('video');
-      card.querySelector('.vid-play').addEventListener('click', function () {
-        cards.forEach(function (o) { if (o !== card) { stop(o); } });
-        card.classList.add('is-playing');
-        v.controls = true;
-        var p = v.play(); if (p && p.catch) p.catch(function () {});
-      });
-      v.addEventListener('ended', function () { v.currentTime = 0; v.controls = false; card.classList.remove('is-playing'); v.load(); });
+      var btn = card.querySelector('.vid-play');
+      btn.addEventListener('click', function () { openModal(card, btn); });
+      if (io && !reduce) { io.observe(v); }
     });
   });
 })();
