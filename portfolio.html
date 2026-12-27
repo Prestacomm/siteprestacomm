@@ -1230,8 +1230,28 @@
     }
     #nav.scrolled { padding: 0.45rem 0.5rem 0.45rem 1.3rem; background: rgba(255,255,255,0.9); border-bottom-color: var(--border); }
     .nav-logo img, #nav.scrolled .nav-logo img { height: 40px; }
+    .nav-links { gap: 2.2rem; }
     .nav-links a { font-weight: 500; font-size: 0.92rem; color: var(--fg); opacity: 0.7; }
-    .nav-links a:hover { opacity: 1; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { opacity: 1; }
+    .nav-links a[aria-current="page"] { font-weight: 600; }
+    .nav-cta-short { display: none; }
+    .nav-links a { white-space: nowrap; }
+    .nav-logo { flex-shrink: 0; }
+    @media (max-width: 900px) {
+      .nav-links { display: flex; gap: 1.1rem; }
+      .nav-links .nav-opt { display: none; }
+      .nav-links a { font-size: 0.85rem; }
+      .nav-rdv { padding: 0.6rem 1rem; }
+    }
+    @media (max-width: 560px) {
+      #nav { padding-left: 0.9rem; gap: 0.5rem; }
+      .nav-logo img, #nav.scrolled .nav-logo img { height: 34px; }
+      .nav-links { gap: 0.6rem; }
+      .nav-links a { font-size: 0.77rem; }
+      .nav-cta-long { display: none; }
+      .nav-cta-short { display: inline; }
+      .nav-rdv { padding: 0.5rem 0.75rem; font-size: 0.77rem !important; }
+    }
     .nav-rdv { opacity: 1 !important; padding: 0.7rem 1.35rem; }
 
     /* hero */
@@ -1398,10 +1418,10 @@
   <a href="index.html" class="nav-logo" aria-label="Prestacomm, accueil"><img src="assets/logo.png" alt="Prestacomm" /></a>
   <ul class="nav-links">
     <li><a href="index.html">Accueil</a></li>
-    <li><a href="index.html#services">Services</a></li>
     <li><a href="portfolio.html" aria-current="page">Réalisations</a></li>
-    <li><a href="index.html#faq">FAQ</a></li>
-    <li><a href="index.html#booking" class="nav-rdv">Prendre RDV</a></li>
+    <li><a href="index.html#services" class="nav-opt">Services</a></li>
+    <li><a href="index.html#testimonials" class="nav-opt">Avis clients</a></li>
+    <li><a href="index.html#booking" class="nav-rdv"><span class="nav-cta-long">Prendre un rendez-vous</span><span class="nav-cta-short">Prendre RDV</span></a></li>
   </ul>
 </nav>
 
