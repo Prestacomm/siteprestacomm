@@ -1240,7 +1240,13 @@
       .nav-links { gap: 1.6rem; }
       .nav-rdv { padding: 0.65rem 1.1rem; }
     }
-    @media (max-width: 820px) {
+    @media (max-width: 860px) {
+      .nav-links { gap: 1.2rem; }
+      .nav-links a { font-size: 0.88rem; }
+      .nav-cta-long { display: none; }
+      .nav-cta-short { display: inline; }
+    }
+    @media (max-width: 640px) {
       #nav { grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 0.5rem; }
       .nav-rdv { grid-column: 2; }
       .nav-toggle {
@@ -2021,7 +2027,7 @@
   nav.querySelectorAll('.nav-links a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
   document.addEventListener('click', function (e) { if (!nav.contains(e.target)) set(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
-  window.addEventListener('resize', function () { if (innerWidth > 820) set(false); });
+  window.addEventListener('resize', function () { if (innerWidth > 640) set(false); });
 })();
 </script>
 <script>

@@ -53,7 +53,7 @@ There is no pricing section and no platform marquee anymore (both were removed o
 
 ## Menu du haut
 
-Pastille flottante comme sur Agence Short : logo à gauche, **Accueil · Réalisations (→ `portfolio.html`) · Services · Avis clients** centrés (écarts égaux, centrage exact via `position:absolute` sur `.nav-links`), bouton « Prendre un rendez-vous » à droite. En dessous de 820 px les liens passent dans un menu déroulant (bouton rond `.nav-toggle`, petit script inline avant le script GSAP) et le bouton devient « Prendre RDV ». Le lien de la page courante porte `aria-current="page"`. Même menu dans les deux pages.
+Pastille flottante comme sur Agence Short : logo à gauche, **Accueil · Réalisations (→ `portfolio.html`) · Services · Avis clients** centrés (écarts égaux, centrage exact via `position:absolute` sur `.nav-links`), bouton « Prendre un rendez-vous » à droite. Jusqu'à 641 px les 4 liens restent dans la pastille (bouton « Prendre RDV » dès 860 px) ; en dessous de 640 px ils passent dans un menu déroulant (bouton rond `.nav-toggle`, petit script inline avant le script GSAP) et le bouton devient « Prendre RDV ». Le lien de la page courante porte `aria-current="page"`. Même menu dans les deux pages.
 
 ## Footer and floating button
 
