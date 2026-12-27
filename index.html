@@ -2141,7 +2141,13 @@ window.addEventListener('load', () => {
     let prevVisible = new Set();
     let teardown = null;
 
-    const respMult = w => w < 480 ? 0.28 : w < 640 ? 0.38 : w < 768 ? 0.5 : w < 1024 ? 0.75 : 1;
+    /* horizontal spread: as wide as the screen allows, so the whole fan always fits and stays centred */
+    const respMult = () => {
+      const cw = cardEls[0].offsetWidth, ch = cardEls[0].offsetHeight;
+      const outer = (cw * 0.93 + ch * 0.36) / 2 * 0.7756;
+      const avail = window.innerWidth / 2 - 8;
+      return Math.max(0.12, Math.min(1, (avail - outer) / (30 * 16)));
+    };
     const heightMult = w => {
       const ideal = (w < 480 ? 20 : w < 640 ? 23 : w < 768 ? 25 : w < 1024 ? 28 : 31) * 16;
       const avail = window.innerHeight * 0.7;
