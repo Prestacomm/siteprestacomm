@@ -419,7 +419,6 @@
     /* ── STATS ────────────────────────────── */
     #stats { padding: 7rem 5vw 1rem; }
     .stats-head { text-align: center; margin-bottom: 3.5rem; }
-    .stats-head .sec-label { justify-content: center; }
     .stats-head .sec-sub { margin: 0 auto; }
     .stats-grid {
       display: grid;
@@ -482,24 +481,6 @@
     /* ── SECTION COMMONS ─────────────────── */
     .sec { padding: 7rem 5vw; }
     .sec-inner { max-width: 1300px; margin: 0 auto; }
-    .sec-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      color: #3a6fa8;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
-      margin-bottom: 1.1rem;
-      font-family: 'Inter Tight', system-ui, sans-serif;
-    }
-    .sec-label::before {
-      content: '';
-      width: 18px; height: 1px;
-      background: var(--accent);
-      display: block;
-    }
     .sec-title {
       font-family: 'Cormorant Garamond', serif;
       font-weight: 700;
@@ -681,7 +662,6 @@
     /* ── PROCESS ──────────────────────────── */
     #process { background: var(--bg-3); }
     .process-head { text-align: center; margin-bottom: 4.5rem; }
-    .process-head .sec-label { justify-content: center; }
     .process-steps {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -742,7 +722,6 @@
     /* ── TESTIMONIALS ─────────────────────── */
     #testimonials { background: var(--bg-2); border-top: 1px solid var(--border); }
     .test-head { text-align: center; margin-bottom: 4rem; }
-    .test-head .sec-label { justify-content: center; }
     .test-head .sec-sub { margin: 0 auto; }
     .test-grid {
       display: grid;
@@ -806,10 +785,8 @@
       padding: 2.4rem;
     }
     .t-source {
-      display: inline-flex; align-items: center; gap: 0.45rem;
-      margin-bottom: 1.4rem; padding: 0.35rem 0.85rem; border-radius: 999px;
-      background: var(--blue-wash); color: var(--fg);
-      font-size: 0.74rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      margin-bottom: 1.2rem; color: var(--fg); opacity: 0.65;
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
     }
     .t-logo { display: block; width: 100%; max-width: 150px; height: 96px; object-fit: contain; object-position: left center; margin-bottom: 1rem; }
     /* long review folded by default (script adds .is-collapsible); the full text stays in the page */
@@ -848,22 +825,6 @@
       margin: 0 auto;
       position: relative;
       z-index: 1;
-    }
-    .booking-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      background: rgba(135,175,233,0.15);
-      border: 1px solid rgba(135,175,233,0.4);
-      color: #3a6fa8;
-      padding: 0.38rem 0.9rem;
-      border-radius: 100px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 2rem;
-      font-family: 'Inter Tight', system-ui, sans-serif;
     }
     .booking-title {
       font-family: 'Cormorant Garamond', serif;
@@ -1299,8 +1260,6 @@
     .t-card { border-color: var(--border); }
     .logo-card { border-radius: 22px; border-color: var(--border); }
     .logo-card:hover { box-shadow: none; transform: translateY(-3px); }
-    .sec-label { background: #fff; border: 1px solid var(--border); padding: 0.4rem 0.9rem; border-radius: 999px; color: var(--fg); letter-spacing: 0.1em; font-weight: 600; }
-    .sec-label::before { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
     .f-input, .f-textarea, .f-select { border-radius: 14px; }
 
     /* values */
@@ -1436,7 +1395,6 @@
 <section id="stats">
   <div class="sec-inner">
     <div class="stats-head">
-      <div class="sec-label">Nos chiffres</div>
       <h2 class="sec-title">Les chiffres qui comptent</h2>
       <p class="sec-sub">Un aperçu de notre impact auprès des entreprises et producteurs locaux.</p>
     </div>
@@ -1470,7 +1428,6 @@
   <div class="sec-inner">
     <div class="services-head">
       <div>
-        <div class="sec-label">Ce que nous faisons</div>
         <h2 class="sec-title">Une présence digitale<br />qui travaille pour vous</h2>
       </div>
       <p class="sec-sub">
@@ -1591,7 +1548,6 @@
   <div class="sec-inner">
     <div class="gallery-head">
       <div>
-        <div class="sec-label">Nos réalisations</div>
         <h2 class="sec-title">Du travail qui parle</h2>
       </div>
       <a href="#booking" class="btn-outline">Discuter de mon projet</a>
@@ -1674,7 +1630,6 @@
 <section id="values" class="sec">
   <div class="sec-inner">
     <div class="process-head">
-      <div class="sec-label">Nos valeurs</div>
       <h2 class="sec-title">Une agence proche de vous, <em>un travail premium.</em></h2>
       <p class="sec-sub" style="margin:0 auto;">Producteurs, artisans, commerces, hôtels, restaurants et entreprises plus grandes : une même exigence, au plus près de chaque client.</p>
     </div>
@@ -1691,7 +1646,6 @@
 <section id="process" class="sec">
   <div class="sec-inner">
     <div class="process-head">
-      <div class="sec-label">Notre méthode</div>
       <h2 class="sec-title">Simple. Structuré. Mesurable.</h2>
     </div>
 
@@ -1723,7 +1677,6 @@
 <!-- ── TESTIMONIALS ───────────────────────────── -->
 <section id="testimonials" class="sec">
   <div class="test-head">
-    <div class="sec-label">Témoignages</div>
     <h2 class="sec-title">Ils nous font confiance</h2>
     <p class="sec-sub">Des entreprises et producteurs locaux qui ont transformé leur présence digitale avec Prestacomm.</p>
   </div>
@@ -1754,14 +1707,6 @@
 <!-- ── BOOKING ────────────────────────────────── -->
 <section id="booking">
   <div class="booking-inner">
-
-    <div class="booking-pill">
-      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-        <rect x="1.5" y="2" width="9" height="8.5" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
-        <path d="M4 1v2M8 1v2M1.5 5h9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-      </svg>
-      On commence maintenant
-    </div>
 
     <h2 class="booking-title">Quelle est votre<br /><em>situation ?</em></h2>
     <p class="booking-sub">Choisissez ce qui vous ressemble le mieux, on s'adapte à vous.</p>
@@ -1936,7 +1881,6 @@
 <section id="faq">
   <div class="faq-inner">
     <div class="faq-head">
-      <div class="sec-label">Questions fréquentes</div>
       <h2 class="sec-title">Vos <em>doutes,</em> clarifiés.</h2>
     </div>
 
@@ -2336,7 +2280,7 @@ window.addEventListener('load', () => {
   });
 
   /* Booking section reveal */
-  gsap.from('.booking-title, .booking-sub, .booking-pill', {
+  gsap.from('.booking-title, .booking-sub', {
     scrollTrigger: { trigger: '#booking', start: 'top 75%', once: true },
     opacity: 0, y: 30, duration: 0.9, ease: 'power3.out', stagger: 0.12,
   });

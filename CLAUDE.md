@@ -37,6 +37,8 @@ There is no pricing section and no platform marquee anymore (both were removed o
 
 ## Section notes
 
+**Pas de pastilles de titre** : le client n'aime pas les petites étiquettes arrondies (ex. « • NOS RÉALISATIONS ») au-dessus des titres ; elles ont été retirées partout (`.sec-label`, `.booking-pill`). N'en remets pas. Seules restent les pastilles utiles : nom du client sur les vidéos (`.vid-tag`) et boutons.
+
 **`#stats`** — heading + 4 pastel tiles (`.stat-tile`), each with an icon, a counter (`.counter[data-target]`) and a unit in `<sub>`. Counters are animated by the "Stats counter" block in the GSAP `load` listener. Inspired by 21st.dev "Numbers Stats Grid".
 
 **`#gallery`** ("Nos réalisations") — fan carousel (`.fan-layout` / `.fan-card`), a vanilla-JS port of the 21st.dev `card-fan-carousel` React component (GSAP; entry elastic animation, hover pushes neighbours aside, arrows + dots only if more than 7 cards). Without JS (`.js-ready` missing) cards fall back to a wrapped grid. Cards use the real photos in `assets/gallery/`; captions show on hover. To add a project, add another `<figure class="fan-card">`.
