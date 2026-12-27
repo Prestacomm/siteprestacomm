@@ -420,7 +420,6 @@
     /* ── STATS ────────────────────────────── */
     #stats { padding: 7rem 5vw 1rem; }
     .stats-head { text-align: center; margin-bottom: 3.5rem; }
-    .stats-head .sec-label { justify-content: center; }
     .stats-head .sec-sub { margin: 0 auto; }
     .stats-grid {
       display: grid;
@@ -483,24 +482,6 @@
     /* ── SECTION COMMONS ─────────────────── */
     .sec { padding: 7rem 5vw; }
     .sec-inner { max-width: 1300px; margin: 0 auto; }
-    .sec-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      color: #3a6fa8;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
-      margin-bottom: 1.1rem;
-      font-family: 'Inter Tight', system-ui, sans-serif;
-    }
-    .sec-label::before {
-      content: '';
-      width: 18px; height: 1px;
-      background: var(--accent);
-      display: block;
-    }
     .sec-title {
       font-family: 'Cormorant Garamond', serif;
       font-weight: 700;
@@ -682,7 +663,6 @@
     /* ── PROCESS ──────────────────────────── */
     #process { background: var(--bg-3); }
     .process-head { text-align: center; margin-bottom: 4.5rem; }
-    .process-head .sec-label { justify-content: center; }
     .process-steps {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -743,7 +723,6 @@
     /* ── TESTIMONIALS ─────────────────────── */
     #testimonials { background: var(--bg-2); border-top: 1px solid var(--border); }
     .test-head { text-align: center; margin-bottom: 4rem; }
-    .test-head .sec-label { justify-content: center; }
     .test-head .sec-sub { margin: 0 auto; }
     .test-grid {
       display: grid;
@@ -849,22 +828,6 @@
       margin: 0 auto;
       position: relative;
       z-index: 1;
-    }
-    .booking-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      background: rgba(135,175,233,0.15);
-      border: 1px solid rgba(135,175,233,0.4);
-      color: #3a6fa8;
-      padding: 0.38rem 0.9rem;
-      border-radius: 100px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 2rem;
-      font-family: 'Inter Tight', system-ui, sans-serif;
     }
     .booking-title {
       font-family: 'Cormorant Garamond', serif;
@@ -1300,8 +1263,6 @@
     .t-card { border-color: var(--border); }
     .logo-card { border-radius: 22px; border-color: var(--border); }
     .logo-card:hover { box-shadow: none; transform: translateY(-3px); }
-    .sec-label { background: #fff; border: 1px solid var(--border); padding: 0.4rem 0.9rem; border-radius: 999px; color: var(--fg); letter-spacing: 0.1em; font-weight: 600; }
-    .sec-label::before { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
     .f-input, .f-textarea, .f-select { border-radius: 14px; }
 
     /* values */
@@ -1338,7 +1299,6 @@
   
     /* ── PORTFOLIO PAGE (page-specific, below the shared CSS) ───────── */
     .pf-hero { padding: 9rem 5vw 0; text-align: center; }
-    .pf-hero .sec-label { justify-content: center; }
     .pf-hero .sec-title { font-size: clamp(2.6rem, 6vw, 5rem); margin: 0 auto 1rem; max-width: 16ch; text-wrap: balance; }
     .pf-hero .sec-sub { margin: 0 auto; max-width: 56ch; }
     .pf-videos .vid-block { margin-top: 0; }
