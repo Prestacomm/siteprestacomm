@@ -1645,25 +1645,25 @@
       </div>
       <div class="vid-grid">
         <article class="vid-card">
-          <video muted loop playsinline preload="none" poster="assets/videos/oree-des-chenes.jpg" src="assets/videos/previews/oree-des-chenes.mp4" data-full="assets/videos/oree-des-chenes.mp4"></video>
+          <video muted loop playsinline preload="none" poster="assets/videos/oree-des-chenes.jpg" src="assets/videos/oree-des-chenes.mp4"></video>
           <span class="vid-tag">L'Orée des Chênes</span>
           <div class="vid-info">L'expérience hôtel restaurant<span>0:27</span></div>
           <button type="button" class="vid-play" aria-label="Lire la vidéo : L'Orée des Chênes, L'expérience hôtel restaurant"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></i></button>
         </article>
         <article class="vid-card">
-          <video muted loop playsinline preload="none" poster="assets/videos/reel-dordogne.jpg" src="assets/videos/previews/reel-dordogne.mp4" data-full="assets/videos/reel-dordogne.mp4"></video>
+          <video muted loop playsinline preload="none" poster="assets/videos/reel-dordogne.jpg" src="assets/videos/reel-dordogne.mp4"></video>
           <span class="vid-tag">Reportage en Dordogne</span>
           <div class="vid-info">Reel · Sur place<span>0:44</span></div>
           <button type="button" class="vid-play" aria-label="Lire la vidéo : Reportage en Dordogne, Reel · Sur place"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></i></button>
         </article>
         <article class="vid-card">
-          <video muted loop playsinline preload="none" poster="assets/videos/savonnerie-commande.jpg" src="assets/videos/previews/savonnerie-commande.mp4" data-full="assets/videos/savonnerie-commande.mp4"></video>
+          <video muted loop playsinline preload="none" poster="assets/videos/savonnerie-commande.jpg" src="assets/videos/savonnerie-commande.mp4"></video>
           <span class="vid-tag">La Savonnerie de Bordeaux</span>
           <div class="vid-info">Préparation de la commande<span>1:31</span></div>
           <button type="button" class="vid-play" aria-label="Lire la vidéo : La Savonnerie de Bordeaux, Préparation de la commande"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></i></button>
         </article>
         <article class="vid-card">
-          <video muted loop playsinline preload="none" poster="assets/videos/cocktails-bar.jpg" src="assets/videos/previews/cocktails-bar.mp4" data-full="assets/videos/cocktails-bar.mp4"></video>
+          <video muted loop playsinline preload="none" poster="assets/videos/cocktails-bar.jpg" src="assets/videos/cocktails-bar.mp4"></video>
           <span class="vid-tag">Bar et cocktails</span>
           <div class="vid-info">Préparation de cocktails<span>0:18</span></div>
           <button type="button" class="vid-play" aria-label="Lire la vidéo : Bar et cocktails, Préparation de cocktails"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></i></button>
@@ -2488,7 +2488,7 @@ window.addEventListener('load', () => {
     open = card; lastBtn = btn;
     document.querySelectorAll('.vid-card video').forEach(function (x) { x.pause(); });
     mv.poster = v.getAttribute('poster') || '';
-    mv.src = v.getAttribute('data-full') || v.getAttribute('src');
+    mv.src = v.getAttribute('src');
     mv.muted = false; mv.volume = 1;
     modal.classList.add('is-open');
     document.body.classList.add('vid-lock');
