@@ -51,6 +51,10 @@ There is no pricing section and no platform marquee anymore (both were removed o
 
 **`#faq`** (bg `--bg-3`): 6 `<details>`/`<summary>` accordion items. No JS needed — native HTML. Icon rotates 45° on `details[open]` via CSS. One answer ("Y a-t-il un engagement de durée ?") still talks about monthly/quarterly/annual formulas that no longer exist on the site; rewrite it when the offer is decided.
 
+## Menu du haut
+
+Pastille flottante comme sur Agence Short : logo à gauche, **Accueil · Réalisations (→ `portfolio.html`) · Services · Avis clients** centrés (écarts égaux, centrage exact via `position:absolute` sur `.nav-links`), bouton « Prendre un rendez-vous » à droite. Jusqu'à 641 px les 4 liens restent dans la pastille (bouton « Prendre RDV » dès 860 px) ; en dessous de 640 px ils passent dans un menu déroulant (bouton rond `.nav-toggle`, petit script inline avant le script GSAP) et le bouton devient « Prendre RDV ». Le lien de la page courante porte `aria-current="page"`. Même menu dans les deux pages.
+
 ## Footer and floating button
 
 The footer is a brand-colour band (`.site-footer`: white logo via CSS filter, links, "Nous contacter" button, giant `PRESTACOMM` watermark `.sf-mark`) followed by a floating "Prendre un rendez-vous" button (`#fab`, shown after the first screen, hidden near `#booking`, `.pf-cta` and the footer). Both pages carry the same markup. The footer has no social-media icons or legal links yet: they need the real account URLs and the legal pages (mentions légales, etc.).

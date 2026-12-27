@@ -1230,9 +1230,52 @@
     }
     #nav.scrolled { padding: 0.45rem 0.5rem 0.45rem 1.3rem; background: rgba(255,255,255,0.9); border-bottom-color: var(--border); }
     .nav-logo img, #nav.scrolled .nav-logo img { height: 40px; }
-    .nav-links a { font-weight: 500; font-size: 0.92rem; color: var(--fg); opacity: 0.7; }
-    .nav-links a:hover { opacity: 1; }
-    .nav-rdv { opacity: 1 !important; padding: 0.7rem 1.35rem; }
+    #nav { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: 1rem; }
+    .nav-logo { flex-shrink: 0; justify-self: start; }
+    .nav-links { display: flex; align-items: center; gap: 2.4rem; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+    .nav-links a { font-weight: 500; font-size: 0.92rem; color: var(--fg); opacity: 0.7; white-space: nowrap; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { opacity: 1; }
+    .nav-links a[aria-current="page"] { font-weight: 600; }
+    .nav-rdv { grid-column: 3; justify-self: end; text-decoration: none; opacity: 1 !important; padding: 0.7rem 1.35rem; white-space: nowrap; }
+    .nav-cta-short { display: none; }
+    .nav-toggle { display: none; }
+    @media (max-width: 1000px) {
+      .nav-links { gap: 1.6rem; }
+      .nav-rdv { padding: 0.65rem 1.1rem; }
+    }
+    @media (max-width: 860px) {
+      .nav-links { gap: 1.2rem; }
+      .nav-links a { font-size: 0.88rem; }
+      .nav-cta-long { display: none; }
+      .nav-cta-short { display: inline; }
+    }
+    @media (max-width: 640px) {
+      #nav { grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 0.5rem; }
+      .nav-rdv { grid-column: 2; }
+      .nav-toggle {
+        grid-column: 3; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+        width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--border); background: #fff; cursor: pointer; padding: 0;
+      }
+      .nav-toggle span { display: block; width: 16px; height: 1.8px; border-radius: 2px; background: var(--fg); transition: transform 0.3s var(--ease); }
+      #nav.open .nav-toggle span:nth-child(1) { transform: translateY(3.4px) rotate(45deg); }
+      #nav.open .nav-toggle span:nth-child(2) { transform: translateY(-3.4px) rotate(-45deg); }
+      .nav-links {
+        display: none; position: absolute; top: calc(100% + 8px); left: 0; right: 0; transform: none;
+        flex-direction: column; align-items: stretch; gap: 0; padding: 0.6rem;
+        background: #fff; border: 1px solid var(--border); border-radius: 28px; box-shadow: 0 16px 40px rgba(124,15,39,0.12);
+      }
+      #nav.open .nav-links { display: flex; }
+      .nav-links a { display: block; text-align: center; padding: 0.95rem 1rem; font-size: 1rem; border-radius: 18px; }
+      .nav-links li + li a { border-top: 1px solid var(--border); border-radius: 0; }
+      .nav-links a[aria-current="page"] { color: var(--fg); background: var(--coral-wash); border-radius: 18px; }
+    }
+    @media (max-width: 560px) {
+      #nav, #nav.scrolled { padding-left: 0.9rem; padding-right: 0.5rem; }
+      .nav-logo img, #nav.scrolled .nav-logo img { height: 34px; }
+      .nav-cta-long { display: none; }
+      .nav-cta-short { display: inline; }
+      .nav-rdv { padding: 0.55rem 0.9rem; font-size: 0.8rem !important; }
+    }
 
     /* hero */
     #hero { padding-top: 10.5rem; }
@@ -1396,13 +1439,14 @@
 
 <nav id="nav">
   <a href="index.html" class="nav-logo" aria-label="Prestacomm, accueil"><img src="assets/logo.png" alt="Prestacomm" /></a>
-  <ul class="nav-links">
+  <ul class="nav-links" id="navLinks">
     <li><a href="index.html">Accueil</a></li>
-    <li><a href="index.html#services">Services</a></li>
     <li><a href="portfolio.html" aria-current="page">Réalisations</a></li>
-    <li><a href="index.html#faq">FAQ</a></li>
-    <li><a href="index.html#booking" class="nav-rdv">Prendre RDV</a></li>
+    <li><a href="index.html#services">Services</a></li>
+    <li><a href="index.html#testimonials">Avis clients</a></li>
   </ul>
+  <a href="index.html#booking" class="nav-rdv"><span class="nav-cta-long">Prendre un rendez-vous</span><span class="nav-cta-short">Prendre RDV</span></a>
+  <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
 </nav>
 
 <header class="pf-hero">
@@ -1414,6 +1458,12 @@
   <section class="pf-videos" aria-label="Vidéos" style="padding:2.6rem 5vw 5rem;">
     <div class="vid-block" data-vid-block>
       <div class="vid-grid">
+        <article class="vid-card">
+          <video muted loop playsinline preload="none" poster="assets/videos/ixina-astuces.jpg" src="assets/videos/ixina-astuces.mp4"></video>
+          <span class="vid-tag">Ixina</span>
+          <div class="vid-info">Astuces cuisine<span>0:37</span></div>
+          <button type="button" class="vid-play" aria-label="Lire la vidéo : Ixina, Astuces cuisine"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></i></button>
+        </article>
         <article class="vid-card">
           <video muted loop playsinline preload="none" poster="assets/videos/walygator.jpg" src="assets/videos/walygator.mp4"></video>
           <span class="vid-tag">Walygator Parc</span>
@@ -1556,6 +1606,18 @@
 <a href="index.html#booking" class="fab-cta" id="fab">Prendre un rendez-vous <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 
 
+<script>
+(function () {
+  var nav = document.getElementById('nav'), btn = nav && nav.querySelector('.nav-toggle');
+  if (!btn) return;
+  var set = function (o) { nav.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); };
+  btn.addEventListener('click', function (e) { e.stopPropagation(); set(!nav.classList.contains('open')); });
+  nav.querySelectorAll('.nav-links a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+  document.addEventListener('click', function (e) { if (!nav.contains(e.target)) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  window.addEventListener('resize', function () { if (innerWidth > 640) set(false); });
+})();
+</script>
 <script>
 /* Floating call to action: appears after the first screen, hides near the booking section and the footer */
 (function() {
