@@ -789,7 +789,7 @@
       margin-bottom: 1.2rem; color: var(--fg); opacity: 0.65;
       font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
     }
-    .t-logo { display: block; width: 100%; max-width: 150px; height: 96px; object-fit: contain; object-position: left center; margin-bottom: 1rem; }
+    .t-logo { display: block; width: 100%; max-width: 190px; height: 104px; object-fit: contain; object-position: left center; margin-bottom: 1rem; }
     /* long review folded by default (script adds .is-collapsible); the full text stays in the page */
     .t-card--wide.is-collapsible:not(.is-open) .t-body {
       max-height: 10.5rem; overflow: hidden;
@@ -805,15 +805,9 @@
     .t-more:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
     .t-card--wide .t-text { margin-bottom: 0.9rem; }
     .t-card--wide .t-text:last-child { margin-bottom: 0; }
+    .t-card--wide .t-stars { margin-bottom: 1.1rem; }
+    .t-card--wide .t-star { font-size: 1.05rem; }
     .t-card--wide .t-text strong { font-style: normal; font-weight: 600; color: var(--fg); }
-    /* shorter real reviews, two side by side under the wide one */
-    .t-card--half { display: flex; flex-direction: column; padding: 2.4rem; }
-    .t-card--half .t-source { margin-bottom: 0.9rem; }
-    .t-card--half .t-stars { margin-bottom: 1.1rem; }
-    .t-card--half .t-star { font-size: 1.05rem; }
-    .t-card--half .t-text { margin-bottom: 0.9rem; }
-    .t-card--half .t-author { margin-top: auto; padding-top: 1.1rem; }
-    .t-card--half .t-name { font-size: 1.15rem; }
     @media (max-width: 900px) { .t-card--wide { grid-template-columns: 1fr; padding: 2rem; } .t-card--wide.is-collapsible:not(.is-open) .t-body { max-height: 12rem; } }
 
     /* ── BOOKING ──────────────────────────── */
@@ -1782,20 +1776,36 @@
       </div>
     </div>
 
-    <div class="t-card t-card--half reveal">
-      <div class="t-source">Avis Google</div>
-      <div class="t-stars" role="img" aria-label="Note : 5 sur 5"><span class="t-star" aria-hidden="true">★</span><span class="t-star" aria-hidden="true">★</span><span class="t-star" aria-hidden="true">★</span><span class="t-star" aria-hidden="true">★</span><span class="t-star" aria-hidden="true">★</span></div>
-      <p class="t-text">Nous recommandons vivement Lorik et toute l’équipe de Prestacomm, avec qui nous avons eu le plaisir de collaborer pendant plusieurs mois pour développer la communication digitale de notre hôtel.</p>
-      <p class="t-text">Professionnels, à l’écoute et toujours disponibles, ils ont su comprendre nos besoins, mettre en valeur les qualités de notre hôtel à travers des contenus et des vidéos de grande qualité. Leur créativité, leur sérieux, ainsi que leur bonne humeur et leur sourire ont rendu cette collaboration particulièrement agréable et efficace.</p>
-      <p class="t-text">Un grand merci à toute l’équipe pour son accompagnement et son engagement !</p>
-      <div class="t-author"><div><div class="t-name">Hôtel La Tonnellerie</div><div class="t-role">Collaboration de plusieurs mois</div></div></div>
+    <div class="t-card t-card--wide reveal">
+      <div>
+        <div class="t-source">Avis Google</div>
+        <img class="t-logo" src="assets/clients/la-tonnellerie.png" alt="La Tonnellerie, hôtel de charme" loading="lazy" />
+        <div class="t-name">Hôtel La Tonnellerie</div>
+        <div class="t-role">Collaboration de plusieurs mois</div>
+      </div>
+      <div class="t-right">
+        <div class="t-stars" role="img" aria-label="Note : 5 sur 5"><span class="t-star" aria-hidden="true">★</span><span class="t-star" aria-hidden="true">★</span><span class="t-star" aria-hidden="true">★</span><span class="t-star" aria-hidden="true">★</span><span class="t-star" aria-hidden="true">★</span></div>
+        <div class="t-body">
+          <p class="t-text">Nous recommandons vivement Lorik et toute l’équipe de Prestacomm, avec qui nous avons eu le plaisir de collaborer pendant plusieurs mois pour développer la communication digitale de notre hôtel.</p>
+          <p class="t-text">Professionnels, à l’écoute et toujours disponibles, ils ont su comprendre nos besoins, mettre en valeur les qualités de notre hôtel à travers des contenus et des vidéos de grande qualité. Leur créativité, leur sérieux, ainsi que leur bonne humeur et leur sourire ont rendu cette collaboration particulièrement agréable et efficace.</p>
+          <p class="t-text">Un grand merci à toute l’équipe pour son accompagnement et son engagement !</p>
+        </div>
+      </div>
     </div>
 
-    <div class="t-card t-card--half reveal">
-      <div class="t-source">Avis Google</div>
-      <div class="t-stars" role="img" aria-label="Note : 5 sur 5"><span class="t-star" aria-hidden="true">★</span><span class="t-star" aria-hidden="true">★</span><span class="t-star" aria-hidden="true">★</span><span class="t-star" aria-hidden="true">★</span><span class="t-star" aria-hidden="true">★</span></div>
-      <p class="t-text">Nous avons travaillé avec cette agence pendant environ 6 mois afin de redynamiser la communication digitale de notre entreprise et le bilan est hyper positif ! Merci à Lorik et son équipe pour son enthousiasme et son professionnalisme.</p>
-      <div class="t-author"><div><div class="t-name">Elisabeth</div><div class="t-role">Collaboration d’environ 6 mois</div></div></div>
+    <div class="t-card t-card--wide reveal">
+      <div>
+        <div class="t-source">Avis Google</div>
+        <img class="t-logo" src="assets/clients/sculpt-et-vous.png" alt="Sculpt &amp; Vous" loading="lazy" />
+        <div class="t-name">Sculpt &amp; Vous</div>
+        <div class="t-role">Elisabeth, collaboration d’environ 6 mois</div>
+      </div>
+      <div class="t-right">
+        <div class="t-stars" role="img" aria-label="Note : 5 sur 5"><span class="t-star" aria-hidden="true">★</span><span class="t-star" aria-hidden="true">★</span><span class="t-star" aria-hidden="true">★</span><span class="t-star" aria-hidden="true">★</span><span class="t-star" aria-hidden="true">★</span></div>
+        <div class="t-body">
+          <p class="t-text">Nous avons travaillé avec cette agence pendant environ 6 mois afin de redynamiser la communication digitale de notre entreprise et le bilan est hyper positif ! Merci à Lorik et son équipe pour son enthousiasme et son professionnalisme.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
