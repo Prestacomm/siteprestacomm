@@ -2149,9 +2149,9 @@ window.addEventListener('load', () => {
     };
     const slotCfg = (n, slot) => {
       if (n >= MAX_VISIBLE) return FAN[slot];
-      const c = n >> 1;
+      const c = (n - 1) / 2; /* true middle of the fan: stays symmetric with an even number of cards */
       const d = n > 1 ? (slot - c) / c : 0, a = Math.abs(d);
-      return { rot: d * 21, scale: 1 - 0.2244 * a * a, x: d * 30, y: a * a * 7.3, zIndex: 10 - Math.abs(slot - c) };
+      return { rot: d * 21, scale: 1 - 0.2244 * a * a, x: d * 30, y: a * a * 7.3, zIndex: Math.round(10 - 2 * Math.abs(slot - c)) };
     };
     const visibleMap = center => {
       const map = new Map();
@@ -2240,7 +2240,7 @@ window.addEventListener('load', () => {
       const entries = [];
       cardEls.forEach((el, i) => { const s = map.get(i); if (s !== undefined) entries.push({ el, slot: s }); });
       entries.sort((a, b) => a.slot - b.slot);
-      const centerSlot = entries.length >> 1;
+      const centerSlot = (entries.length - 1) / 2;
       let activeSlot = null, leaveTimer = null;
 
       const layoutHover = hovered => {
