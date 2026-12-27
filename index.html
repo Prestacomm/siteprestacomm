@@ -18,7 +18,7 @@
       --bg-2:    #F1F1F1;
       --bg-3:    #F2EDE4;
       --fg:      #7C0F27;
-      --mid:     rgba(124,15,39,0.55);
+      --mid:     rgba(124,15,39,0.72);
       --accent:  #87AFE9;
       --gold:    #E64F61;
       --border:  rgba(124,15,39,0.12);
@@ -315,7 +315,7 @@
     /* ── VIDÉOS (grille de cartes verticales) ─── */
     .vid-block { max-width: 1240px; margin: 5rem auto 0; }
     .vid-head { text-align: center; margin-bottom: 2.6rem; }
-    .vid-kicker { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.9rem; }
+    .vid-kicker { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #C42D46; margin-bottom: 0.9rem; }
     .vid-title { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.05; color: var(--fg); margin-bottom: 0.9rem; }
     .vid-title em { font-style: italic; color: var(--gold); }
     .vid-lead { color: var(--fg); opacity: 0.7; max-width: 46ch; margin: 0 auto; }
@@ -409,7 +409,7 @@
       .vid-block { margin-top: 3.5rem; }
     }
     @media (max-width: 480px) {
-      .vid-tag { top: 0.6rem; left: 0.6rem; font-size: 0.7rem; padding: 0.34rem 0.65rem; }
+      .vid-tag { top: 0.6rem; left: 0.6rem; font-size: 0.75rem; padding: 0.34rem 0.65rem; }
       .vid-info { left: 0.75rem; right: 0.75rem; bottom: 4rem; font-size: 0.85rem; }
       .vid-play i { width: 44px; height: 44px; left: 0.75rem; bottom: 0.75rem; }
       .vid-play i svg { width: 17px; height: 17px; }
@@ -599,6 +599,7 @@
       align-items: flex-end;
       margin-bottom: 2.5rem;
     }
+    @media (max-width: 640px) { .gallery-head { flex-direction: column; align-items: center; gap: 1.2rem; text-align: center; } }
     .fan-layout { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
     .fan-card {
       position: relative;
@@ -725,7 +726,7 @@
     .test-head .sec-sub { margin: 0 auto; }
     .test-grid {
       display: grid;
-      grid-template-columns: 1fr 1.35fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1.25rem;
       max-width: 1200px;
       margin: 0 auto;
@@ -805,6 +806,14 @@
     .t-card--wide .t-text { margin-bottom: 0.9rem; }
     .t-card--wide .t-text:last-child { margin-bottom: 0; }
     .t-card--wide .t-text strong { font-style: normal; font-weight: 600; color: var(--fg); }
+    /* shorter real reviews, two side by side under the wide one */
+    .t-card--half { display: flex; flex-direction: column; padding: 2.4rem; }
+    .t-card--half .t-source { margin-bottom: 0.9rem; }
+    .t-card--half .t-stars { margin-bottom: 1.1rem; }
+    .t-card--half .t-star { font-size: 1.05rem; }
+    .t-card--half .t-text { margin-bottom: 0.9rem; }
+    .t-card--half .t-author { margin-top: auto; padding-top: 1.1rem; }
+    .t-card--half .t-name { font-size: 1.15rem; }
     @media (max-width: 900px) { .t-card--wide { grid-template-columns: 1fr; padding: 2rem; } .t-card--wide.is-collapsible:not(.is-open) .t-body { max-height: 12rem; } }
 
     /* ── BOOKING ──────────────────────────── */
@@ -1150,9 +1159,9 @@
     .sf-social a:hover { background: var(--bg); color: var(--fg); border-color: var(--bg); translate: 0 -2px; }
     .sf-social a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
     .sf-social svg { width: 19px; height: 19px; display: block; }
-    .sf-copy { font-size: 0.8rem; color: rgba(253,234,173,0.6); margin-top: -0.9rem; }
+    .sf-copy { font-size: 0.8rem; color: rgba(253,234,173,0.78); margin-top: -0.9rem; }
     .sf-legal { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; justify-content: center; }
-    .sf-legal a { font-size: 0.8rem; color: rgba(253,234,173,0.6); text-decoration: none; transition: color 0.2s; }
+    .sf-legal a { font-size: 0.8rem; color: rgba(253,234,173,0.78); text-decoration: none; transition: color 0.2s; }
     .sf-legal a:hover { color: #fff; }
     .sf-mark {
       position: absolute; left: 50%; bottom: -0.16em; transform: translateX(-50%); z-index: 0;
@@ -1185,8 +1194,10 @@
       .nav-links { display: none; }
       #hero { padding: 7rem 4vw 4rem; }
       .sec { padding: 5rem 4vw; }
-      .stats-grid { grid-template-columns: 1fr 1fr; }
-      .stat-tile { min-height: 15rem; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stat-tile { min-height: 15rem; padding: 1.5rem; }
+      .stat-desc { overflow-wrap: break-word; }
+      .hero-social-proof { margin-left: -4vw; margin-right: -4vw; }
       .services-head { grid-template-columns: 1fr; gap: 1.25rem; }
       .services-grid { grid-template-columns: 1fr; }
       .s-card.hero-card { grid-row: auto; }
@@ -1299,7 +1310,7 @@
     .hero-feature-sep { display: none; }
     .hero-ctas .btn-main { padding: 1.1rem 2.2rem; }
     .hero-ctas .btn-outline { background: rgba(255,255,255,0.7); padding: 1.1rem 2rem; }
-    .hero-proof-title { font-family: var(--sans); text-align: center; font-style: normal; font-weight: 600; font-size: 0.95rem; color: rgba(124,15,39,0.65); letter-spacing: 0; }
+    .hero-proof-title { font-family: var(--sans); text-align: center; font-style: normal; font-weight: 600; font-size: 0.95rem; color: var(--mid); letter-spacing: 0; }
 
     /* surfaces + cards: flat, hairline, 28px */
     #services, #testimonials { background: var(--paper); }
@@ -1325,6 +1336,7 @@
     .v-card:nth-child(3) { background: var(--coral-wash); }
     .v-card:nth-child(4) { background: var(--fg); }
     .v-card:nth-child(4) .s-title { color: var(--bg); }
+    .v-card:nth-child(4) .v-mark b { color: #FDEAAD; }
     .v-card:nth-child(4) .s-text { color: rgba(253,234,173,0.8); }
     .v-card:nth-child(4) .v-ico { background: rgba(255,255,255,0.14); color: var(--bg); }
     .v-card:nth-child(4) .v-bars i { background: rgba(255,255,255,0.2); }
@@ -1333,7 +1345,7 @@
     .v-ico { width: 3.2rem; height: 3.2rem; flex: none; border-radius: 14px; background: rgba(255,255,255,0.7); color: var(--fg); display: flex; align-items: center; justify-content: center; }
     .v-ico svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
     .v-mark { display: flex; flex-direction: column; align-items: flex-end; gap: 0.45rem; }
-    .v-mark b { font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1em; color: var(--gold); line-height: 1; }
+    .v-mark b { font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1em; color: #C42D46; line-height: 1; }
     .v-bars { display: flex; gap: 4px; }
     .v-bars i { display: block; width: 1.15rem; height: 3px; border-radius: 2px; background: rgba(124,15,39,0.12); transition: background 0.3s; }
     .v-bars i.on { background: var(--gold); }
@@ -1348,9 +1360,19 @@
     @media (max-width: 600px) { .values-grid { grid-template-columns: 1fr; } }
 
     .t-avatar { display: flex; align-items: center; justify-content: center; background: var(--blue-wash); color: var(--fg); font-weight: 700; font-size: 0.9rem; letter-spacing: 0.02em; }
+  
+    /* ── Accessibilité : focus clavier + lien d'évitement ── */
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .nav-links a:focus-visible, .nav-toggle:focus-visible, summary:focus-visible { outline-color: var(--fg); }
+    .site-footer a:focus-visible { outline-color: var(--bg); }
+    main:focus { outline: none; }
+    .skip-link { position: fixed; left: 1rem; top: 0.8rem; z-index: 1000; background: var(--fg); color: var(--bg); padding: 0.7rem 1.1rem; border-radius: 999px; font-weight: 600; font-size: 0.9rem; text-decoration: none; transform: translateY(-200%); transition: transform 0.2s; }
+    .skip-link:focus { transform: none; outline: 3px solid var(--accent); outline-offset: 2px; }
+    .sf-links a, .sf-legal a { display: inline-block; padding: 0.55rem 0.3rem; }
   </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Aller au contenu</a>
 
 <!-- ── NAV ───────────────────────────────────── -->
 <nav id="nav">
@@ -1366,13 +1388,14 @@
 </nav>
 
 <!-- ── HERO ──────────────────────────────────── -->
+<main id="main" tabindex="-1">
 <section id="hero">
   <div class="hero-glow-a"></div>
   <div class="hero-glow-b"></div>
 
   <div class="hero-left">
     <div class="hero-badge">
-      L'agence locale qui développe ta croissance sur les réseaux
+      L'agence locale qui développe votre croissance sur les réseaux
     </div>
     <h1 class="hero-title">
       Faites rayonner<br>votre savoir-faire <em>local.</em>
@@ -1645,25 +1668,25 @@
       </div>
       <div class="vid-grid">
         <article class="vid-card">
-          <video muted loop playsinline preload="none" poster="assets/videos/oree-des-chenes.jpg" src="assets/videos/oree-des-chenes.mp4"></video>
+          <video aria-hidden="true" tabindex="-1" muted loop playsinline preload="none" poster="assets/videos/oree-des-chenes.jpg" src="assets/videos/oree-des-chenes.mp4"></video>
           <span class="vid-tag">L'Orée des Chênes</span>
           <div class="vid-info">L'expérience hôtel restaurant<span>0:27</span></div>
           <button type="button" class="vid-play" aria-label="Lire la vidéo : L'Orée des Chênes, L'expérience hôtel restaurant"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></i></button>
         </article>
         <article class="vid-card">
-          <video muted loop playsinline preload="none" poster="assets/videos/reel-dordogne.jpg" src="assets/videos/reel-dordogne.mp4"></video>
+          <video aria-hidden="true" tabindex="-1" muted loop playsinline preload="none" poster="assets/videos/reel-dordogne.jpg" src="assets/videos/reel-dordogne.mp4"></video>
           <span class="vid-tag">Reportage en Dordogne</span>
           <div class="vid-info">Reel · Sur place<span>0:44</span></div>
           <button type="button" class="vid-play" aria-label="Lire la vidéo : Reportage en Dordogne, Reel · Sur place"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></i></button>
         </article>
         <article class="vid-card">
-          <video muted loop playsinline preload="none" poster="assets/videos/savonnerie-commande.jpg" src="assets/videos/savonnerie-commande.mp4"></video>
+          <video aria-hidden="true" tabindex="-1" muted loop playsinline preload="none" poster="assets/videos/savonnerie-commande.jpg" src="assets/videos/savonnerie-commande.mp4"></video>
           <span class="vid-tag">La Savonnerie de Bordeaux</span>
           <div class="vid-info">Préparation de la commande<span>1:31</span></div>
           <button type="button" class="vid-play" aria-label="Lire la vidéo : La Savonnerie de Bordeaux, Préparation de la commande"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></i></button>
         </article>
         <article class="vid-card">
-          <video muted loop playsinline preload="none" poster="assets/videos/cocktails-bar.jpg" src="assets/videos/cocktails-bar.mp4"></video>
+          <video aria-hidden="true" tabindex="-1" muted loop playsinline preload="none" poster="assets/videos/cocktails-bar.jpg" src="assets/videos/cocktails-bar.mp4"></video>
           <span class="vid-tag">Bar et cocktails</span>
           <div class="vid-info">Préparation de cocktails<span>0:18</span></div>
           <button type="button" class="vid-play" aria-label="Lire la vidéo : Bar et cocktails, Préparation de cocktails"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></i></button>
@@ -1758,6 +1781,22 @@
       </div>
       </div>
     </div>
+
+    <div class="t-card t-card--half reveal">
+      <div class="t-source">Avis Google</div>
+      <div class="t-stars" role="img" aria-label="Note : 5 sur 5"><span class="t-star" aria-hidden="true">★</span><span class="t-star" aria-hidden="true">★</span><span class="t-star" aria-hidden="true">★</span><span class="t-star" aria-hidden="true">★</span><span class="t-star" aria-hidden="true">★</span></div>
+      <p class="t-text">Nous recommandons vivement Lorik et toute l’équipe de Prestacomm, avec qui nous avons eu le plaisir de collaborer pendant plusieurs mois pour développer la communication digitale de notre hôtel.</p>
+      <p class="t-text">Professionnels, à l’écoute et toujours disponibles, ils ont su comprendre nos besoins, mettre en valeur les qualités de notre hôtel à travers des contenus et des vidéos de grande qualité. Leur créativité, leur sérieux, ainsi que leur bonne humeur et leur sourire ont rendu cette collaboration particulièrement agréable et efficace.</p>
+      <p class="t-text">Un grand merci à toute l’équipe pour son accompagnement et son engagement !</p>
+      <div class="t-author"><div><div class="t-name">Hôtel La Tonnellerie</div><div class="t-role">Collaboration de plusieurs mois</div></div></div>
+    </div>
+
+    <div class="t-card t-card--half reveal">
+      <div class="t-source">Avis Google</div>
+      <div class="t-stars" role="img" aria-label="Note : 5 sur 5"><span class="t-star" aria-hidden="true">★</span><span class="t-star" aria-hidden="true">★</span><span class="t-star" aria-hidden="true">★</span><span class="t-star" aria-hidden="true">★</span><span class="t-star" aria-hidden="true">★</span></div>
+      <p class="t-text">Nous avons travaillé avec cette agence pendant environ 6 mois afin de redynamiser la communication digitale de notre entreprise et le bilan est hyper positif ! Merci à Lorik et son équipe pour son enthousiasme et son professionnalisme.</p>
+      <div class="t-author"><div><div class="t-name">Elisabeth</div><div class="t-role">Collaboration d’environ 6 mois</div></div></div>
+    </div>
   </div>
 </section>
 
@@ -1772,7 +1811,7 @@
     <div class="intent-cards">
 
       <div class="intent-card" data-panel="questionnaire" role="button" tabindex="0" aria-pressed="false">
-        <div class="intent-check">
+        <div class="intent-check" aria-hidden="true">
           <svg width="12" height="10" viewBox="0 0 12 10" fill="none">
             <path d="M1 5l3.5 3.5L11 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
@@ -1782,7 +1821,7 @@
       </div>
 
       <div class="intent-card" data-panel="calendly" role="button" tabindex="0" aria-pressed="false">
-        <div class="intent-check">
+        <div class="intent-check" aria-hidden="true">
           <svg width="12" height="10" viewBox="0 0 12 10" fill="none">
             <path d="M1 5l3.5 3.5L11 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
@@ -1792,7 +1831,7 @@
       </div>
 
       <div class="intent-card" data-panel="contact" role="button" tabindex="0" aria-pressed="false">
-        <div class="intent-check">
+        <div class="intent-check" aria-hidden="true">
           <svg width="12" height="10" viewBox="0 0 12 10" fill="none">
             <path d="M1 5l3.5 3.5L11 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
@@ -1992,7 +2031,7 @@
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </span>
         </summary>
-        <p class="faq-a">La formule mensuelle est sans engagement. Les formules trimestrielle et annuelle offrent des tarifs réduits en échange d'un engagement sur la durée. Dans tous les cas, nous travaillons avec un préavis de 30 jours si vous souhaitez mettre fin à la collaboration.</p>
+        <p class="faq-a">Oui, nous travaillons avec un contrat sur une durée de quelques mois. Cette durée n'est pas imposée : nous la choisissons ensemble, selon vos objectifs et votre activité.</p>
       </details>
 
       <details class="faq-item">
@@ -2008,6 +2047,8 @@
     </div>
   </div>
 </section>
+
+</main>
 
 <!-- ── FOOTER ─────────────────────────────────── -->
 <footer class="site-footer">
@@ -2509,7 +2550,10 @@ window.addEventListener('load', () => {
   }
   closeBtn.addEventListener('click', closeModal);
   modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeModal();
+    else if (e.key === 'Tab' && modal.classList.contains('is-open')) { e.preventDefault(); closeBtn.focus(); }
+  });
 
   blocks.forEach(function (block) {
     block.querySelectorAll('.vid-card').forEach(function (card) {
