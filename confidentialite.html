@@ -18,7 +18,7 @@
       --bg-2:    #F1F1F1;
       --bg-3:    #F2EDE4;
       --fg:      #7C0F27;
-      --mid:     rgba(124,15,39,0.55);
+      --mid:     rgba(124,15,39,0.72);
       --accent:  #87AFE9;
       --gold:    #E64F61;
       --border:  rgba(124,15,39,0.12);
@@ -315,7 +315,7 @@
     /* ── VIDÉOS (grille de cartes verticales) ─── */
     .vid-block { max-width: 1240px; margin: 5rem auto 0; }
     .vid-head { text-align: center; margin-bottom: 2.6rem; }
-    .vid-kicker { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.9rem; }
+    .vid-kicker { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #C42D46; margin-bottom: 0.9rem; }
     .vid-title { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.05; color: var(--fg); margin-bottom: 0.9rem; }
     .vid-title em { font-style: italic; color: var(--gold); }
     .vid-lead { color: var(--fg); opacity: 0.7; max-width: 46ch; margin: 0 auto; }
@@ -409,7 +409,7 @@
       .vid-block { margin-top: 3.5rem; }
     }
     @media (max-width: 480px) {
-      .vid-tag { top: 0.6rem; left: 0.6rem; font-size: 0.7rem; padding: 0.34rem 0.65rem; }
+      .vid-tag { top: 0.6rem; left: 0.6rem; font-size: 0.75rem; padding: 0.34rem 0.65rem; }
       .vid-info { left: 0.75rem; right: 0.75rem; bottom: 4rem; font-size: 0.85rem; }
       .vid-play i { width: 44px; height: 44px; left: 0.75rem; bottom: 0.75rem; }
       .vid-play i svg { width: 17px; height: 17px; }
@@ -1152,9 +1152,9 @@
     .sf-social a:hover { background: var(--bg); color: var(--fg); border-color: var(--bg); translate: 0 -2px; }
     .sf-social a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
     .sf-social svg { width: 19px; height: 19px; display: block; }
-    .sf-copy { font-size: 0.8rem; color: rgba(253,234,173,0.6); margin-top: -0.9rem; }
+    .sf-copy { font-size: 0.8rem; color: rgba(253,234,173,0.78); margin-top: -0.9rem; }
     .sf-legal { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; justify-content: center; }
-    .sf-legal a { font-size: 0.8rem; color: rgba(253,234,173,0.6); text-decoration: none; transition: color 0.2s; }
+    .sf-legal a { font-size: 0.8rem; color: rgba(253,234,173,0.78); text-decoration: none; transition: color 0.2s; }
     .sf-legal a:hover { color: #fff; }
     .sf-mark {
       position: absolute; left: 50%; bottom: -0.16em; transform: translateX(-50%); z-index: 0;
@@ -1301,7 +1301,7 @@
     .hero-feature-sep { display: none; }
     .hero-ctas .btn-main { padding: 1.1rem 2.2rem; }
     .hero-ctas .btn-outline { background: rgba(255,255,255,0.7); padding: 1.1rem 2rem; }
-    .hero-proof-title { font-family: var(--sans); text-align: center; font-style: normal; font-weight: 600; font-size: 0.95rem; color: rgba(124,15,39,0.65); letter-spacing: 0; }
+    .hero-proof-title { font-family: var(--sans); text-align: center; font-style: normal; font-weight: 600; font-size: 0.95rem; color: var(--mid); letter-spacing: 0; }
 
     /* surfaces + cards: flat, hairline, 28px */
     #services, #testimonials { background: var(--paper); }
@@ -1378,9 +1378,19 @@
       .lg-card dd { padding: 0.15rem 0 0.9rem; }
       .lg-card dt:last-of-type { border-bottom: 0; }
     }
+  
+    /* ── Accessibilité : focus clavier + lien d'évitement ── */
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .nav-links a:focus-visible, .nav-toggle:focus-visible, summary:focus-visible { outline-color: var(--fg); }
+    .site-footer a:focus-visible { outline-color: var(--bg); }
+    main:focus { outline: none; }
+    .skip-link { position: fixed; left: 1rem; top: 0.8rem; z-index: 1000; background: var(--fg); color: var(--bg); padding: 0.7rem 1.1rem; border-radius: 999px; font-weight: 600; font-size: 0.9rem; text-decoration: none; transform: translateY(-200%); transition: transform 0.2s; }
+    .skip-link:focus { transform: none; outline: 3px solid var(--accent); outline-offset: 2px; }
+    .sf-links a, .sf-legal a { display: inline-block; padding: 0.55rem 0.3rem; }
   </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Aller au contenu</a>
 
 <nav id="nav">
   <a href="index.html" class="nav-logo" aria-label="Prestacomm, accueil"><img src="assets/logo.png" alt="Prestacomm" /></a>
@@ -1399,7 +1409,7 @@
   <p class="sec-sub">Ce que nous faisons de vos données, en toute transparence.</p>
 </header>
 
-<main class="lg-wrap">
+<main class="lg-wrap" id="main" tabindex="-1">
 <h2>Qui est responsable de vos données&nbsp;?</h2>
 <p>Le responsable du traitement est la société Prestacomm (SAS, 60 rue François Ier, 75008 Paris, RCS Paris 943&nbsp;985&nbsp;127). Pour toute question sur vos données, écrivez-nous à <a href="mailto:contact.prestacomm@gmail.com">contact.prestacomm@gmail.com</a>.</p>
 

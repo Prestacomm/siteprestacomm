@@ -19,7 +19,7 @@
       --bg-2:    #F1F1F1;
       --bg-3:    #F2EDE4;
       --fg:      #7C0F27;
-      --mid:     rgba(124,15,39,0.55);
+      --mid:     rgba(124,15,39,0.72);
       --accent:  #87AFE9;
       --gold:    #E64F61;
       --border:  rgba(124,15,39,0.12);
@@ -316,7 +316,7 @@
     /* ── VIDÉOS (grille de cartes verticales) ─── */
     .vid-block { max-width: 1240px; margin: 5rem auto 0; }
     .vid-head { text-align: center; margin-bottom: 2.6rem; }
-    .vid-kicker { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.9rem; }
+    .vid-kicker { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #C42D46; margin-bottom: 0.9rem; }
     .vid-title { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.05; color: var(--fg); margin-bottom: 0.9rem; }
     .vid-title em { font-style: italic; color: var(--gold); }
     .vid-lead { color: var(--fg); opacity: 0.7; max-width: 46ch; margin: 0 auto; }
@@ -410,7 +410,7 @@
       .vid-block { margin-top: 3.5rem; }
     }
     @media (max-width: 480px) {
-      .vid-tag { top: 0.6rem; left: 0.6rem; font-size: 0.7rem; padding: 0.34rem 0.65rem; }
+      .vid-tag { top: 0.6rem; left: 0.6rem; font-size: 0.75rem; padding: 0.34rem 0.65rem; }
       .vid-info { left: 0.75rem; right: 0.75rem; bottom: 4rem; font-size: 0.85rem; }
       .vid-play i { width: 44px; height: 44px; left: 0.75rem; bottom: 0.75rem; }
       .vid-play i svg { width: 17px; height: 17px; }
@@ -1153,9 +1153,9 @@
     .sf-social a:hover { background: var(--bg); color: var(--fg); border-color: var(--bg); translate: 0 -2px; }
     .sf-social a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
     .sf-social svg { width: 19px; height: 19px; display: block; }
-    .sf-copy { font-size: 0.8rem; color: rgba(253,234,173,0.6); margin-top: -0.9rem; }
+    .sf-copy { font-size: 0.8rem; color: rgba(253,234,173,0.78); margin-top: -0.9rem; }
     .sf-legal { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; justify-content: center; }
-    .sf-legal a { font-size: 0.8rem; color: rgba(253,234,173,0.6); text-decoration: none; transition: color 0.2s; }
+    .sf-legal a { font-size: 0.8rem; color: rgba(253,234,173,0.78); text-decoration: none; transition: color 0.2s; }
     .sf-legal a:hover { color: #fff; }
     .sf-mark {
       position: absolute; left: 50%; bottom: -0.16em; transform: translateX(-50%); z-index: 0;
@@ -1302,7 +1302,7 @@
     .hero-feature-sep { display: none; }
     .hero-ctas .btn-main { padding: 1.1rem 2.2rem; }
     .hero-ctas .btn-outline { background: rgba(255,255,255,0.7); padding: 1.1rem 2rem; }
-    .hero-proof-title { font-family: var(--sans); text-align: center; font-style: normal; font-weight: 600; font-size: 0.95rem; color: rgba(124,15,39,0.65); letter-spacing: 0; }
+    .hero-proof-title { font-family: var(--sans); text-align: center; font-style: normal; font-weight: 600; font-size: 0.95rem; color: var(--mid); letter-spacing: 0; }
 
     /* surfaces + cards: flat, hairline, 28px */
     #services, #testimonials { background: var(--paper); }
@@ -1445,9 +1445,19 @@
       .lb-prev { left: 1rem; } .lb-next { right: 1rem; }
     }
     @media (prefers-reduced-motion: reduce) { .pf-item img { transition: none; } }
+  
+    /* ── Accessibilité : focus clavier + lien d'évitement ── */
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .nav-links a:focus-visible, .nav-toggle:focus-visible, summary:focus-visible { outline-color: var(--fg); }
+    .site-footer a:focus-visible { outline-color: var(--bg); }
+    main:focus { outline: none; }
+    .skip-link { position: fixed; left: 1rem; top: 0.8rem; z-index: 1000; background: var(--fg); color: var(--bg); padding: 0.7rem 1.1rem; border-radius: 999px; font-weight: 600; font-size: 0.9rem; text-decoration: none; transform: translateY(-200%); transition: transform 0.2s; }
+    .skip-link:focus { transform: none; outline: 3px solid var(--accent); outline-offset: 2px; }
+    .sf-links a, .sf-legal a { display: inline-block; padding: 0.55rem 0.3rem; }
   </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Aller au contenu</a>
 
 <nav id="nav">
   <a href="index.html" class="nav-logo" aria-label="Prestacomm, accueil"><img src="assets/logo.png" alt="Prestacomm" /></a>
@@ -1466,78 +1476,78 @@
   <p class="sec-sub">Shootings, événements et contenus pour les réseaux : ce que nous faisons, au plus près des entreprises et producteurs locaux.</p>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
   <section class="pf-videos" aria-label="Vidéos" style="padding:2.6rem 5vw 5rem;">
     <div class="vid-block" data-vid-block>
       <div class="vid-grid">
         <article class="vid-card">
-          <video muted loop playsinline preload="none" poster="assets/videos/ixina-astuces.jpg" src="assets/videos/ixina-astuces.mp4"></video>
+          <video aria-hidden="true" tabindex="-1" muted loop playsinline preload="none" poster="assets/videos/ixina-astuces.jpg" src="assets/videos/ixina-astuces.mp4"></video>
           <span class="vid-tag">Ixina</span>
           <div class="vid-info">Astuces cuisine<span>0:37</span></div>
           <button type="button" class="vid-play" aria-label="Lire la vidéo : Ixina, Astuces cuisine"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></i></button>
         </article>
         <article class="vid-card">
-          <video muted loop playsinline preload="none" poster="assets/videos/walygator.jpg" src="assets/videos/walygator.mp4"></video>
+          <video aria-hidden="true" tabindex="-1" muted loop playsinline preload="none" poster="assets/videos/walygator.jpg" src="assets/videos/walygator.mp4"></video>
           <span class="vid-tag">Walygator Parc</span>
           <div class="vid-info">Les mascottes du parc<span>0:49</span></div>
           <button type="button" class="vid-play" aria-label="Lire la vidéo : Walygator Parc, Les mascottes du parc"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></i></button>
         </article>
         <article class="vid-card">
-          <video muted loop playsinline preload="none" poster="assets/videos/porte-brunet.jpg" src="assets/videos/porte-brunet.mp4"></video>
+          <video aria-hidden="true" tabindex="-1" muted loop playsinline preload="none" poster="assets/videos/porte-brunet.jpg" src="assets/videos/porte-brunet.mp4"></video>
           <span class="vid-tag">Porte Brunet</span>
           <div class="vid-info">Hôtel à Saint-Émilion<span>0:22</span></div>
           <button type="button" class="vid-play" aria-label="Lire la vidéo : Porte Brunet, Hôtel à Saint-Émilion"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></i></button>
         </article>
         <article class="vid-card">
-          <video muted loop playsinline preload="none" poster="assets/videos/noirmoutier.jpg" src="assets/videos/noirmoutier.mp4"></video>
+          <video aria-hidden="true" tabindex="-1" muted loop playsinline preload="none" poster="assets/videos/noirmoutier.jpg" src="assets/videos/noirmoutier.mp4"></video>
           <span class="vid-tag">L'Épicerie du Château</span>
           <div class="vid-info">Balade à Noirmoutier<span>0:28</span></div>
           <button type="button" class="vid-play" aria-label="Lire la vidéo : L'Épicerie du Château, Balade à Noirmoutier"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></i></button>
         </article>
         <article class="vid-card">
-          <video muted loop playsinline preload="none" poster="assets/videos/quillot-recette.jpg" src="assets/videos/quillot-recette.mp4"></video>
+          <video aria-hidden="true" tabindex="-1" muted loop playsinline preload="none" poster="assets/videos/quillot-recette.jpg" src="assets/videos/quillot-recette.mp4"></video>
           <span class="vid-tag">Foie Gras Quillot</span>
           <div class="vid-info">Recette à base de canard<span>1:31</span></div>
           <button type="button" class="vid-play" aria-label="Lire la vidéo : Foie Gras Quillot, Recette à base de canard"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></i></button>
         </article>
         <article class="vid-card">
-          <video muted loop playsinline preload="none" poster="assets/videos/tuilerie-jpo.jpg" src="assets/videos/tuilerie-jpo.mp4"></video>
+          <video aria-hidden="true" tabindex="-1" muted loop playsinline preload="none" poster="assets/videos/tuilerie-jpo.jpg" src="assets/videos/tuilerie-jpo.mp4"></video>
           <span class="vid-tag">Tuilerie de la Bretêche</span>
           <div class="vid-info">Journée portes ouvertes<span>0:41</span></div>
           <button type="button" class="vid-play" aria-label="Lire la vidéo : Tuilerie de la Bretêche, Journée portes ouvertes"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></i></button>
         </article>
         <article class="vid-card">
-          <video muted loop playsinline preload="none" poster="assets/videos/oree-des-chenes.jpg" src="assets/videos/oree-des-chenes.mp4"></video>
+          <video aria-hidden="true" tabindex="-1" muted loop playsinline preload="none" poster="assets/videos/oree-des-chenes.jpg" src="assets/videos/oree-des-chenes.mp4"></video>
           <span class="vid-tag">L'Orée des Chênes</span>
           <div class="vid-info">L'expérience hôtel restaurant<span>0:27</span></div>
           <button type="button" class="vid-play" aria-label="Lire la vidéo : L'Orée des Chênes, L'expérience hôtel restaurant"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></i></button>
         </article>
         <article class="vid-card">
-          <video muted loop playsinline preload="none" poster="assets/videos/reel-dordogne.jpg" src="assets/videos/reel-dordogne.mp4"></video>
+          <video aria-hidden="true" tabindex="-1" muted loop playsinline preload="none" poster="assets/videos/reel-dordogne.jpg" src="assets/videos/reel-dordogne.mp4"></video>
           <span class="vid-tag">Reportage en Dordogne</span>
           <div class="vid-info">Reel · Sur place<span>0:44</span></div>
           <button type="button" class="vid-play" aria-label="Lire la vidéo : Reportage en Dordogne, Reel · Sur place"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></i></button>
         </article>
         <article class="vid-card">
-          <video muted loop playsinline preload="none" poster="assets/videos/savonnerie-commande.jpg" src="assets/videos/savonnerie-commande.mp4"></video>
+          <video aria-hidden="true" tabindex="-1" muted loop playsinline preload="none" poster="assets/videos/savonnerie-commande.jpg" src="assets/videos/savonnerie-commande.mp4"></video>
           <span class="vid-tag">La Savonnerie de Bordeaux</span>
           <div class="vid-info">Préparation de la commande<span>1:31</span></div>
           <button type="button" class="vid-play" aria-label="Lire la vidéo : La Savonnerie de Bordeaux, Préparation de la commande"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></i></button>
         </article>
         <article class="vid-card">
-          <video muted loop playsinline preload="none" poster="assets/videos/astuces-albert.jpg" src="assets/videos/astuces-albert.mp4"></video>
+          <video aria-hidden="true" tabindex="-1" muted loop playsinline preload="none" poster="assets/videos/astuces-albert.jpg" src="assets/videos/astuces-albert.mp4"></video>
           <span class="vid-tag">Les astuces d'Albert</span>
           <div class="vid-info">Astuce lave-vaisselle<span>0:20</span></div>
           <button type="button" class="vid-play" aria-label="Lire la vidéo : Les astuces d'Albert, Astuce lave-vaisselle"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></i></button>
         </article>
         <article class="vid-card">
-          <video muted loop playsinline preload="none" poster="assets/videos/cocktails-bar.jpg" src="assets/videos/cocktails-bar.mp4"></video>
+          <video aria-hidden="true" tabindex="-1" muted loop playsinline preload="none" poster="assets/videos/cocktails-bar.jpg" src="assets/videos/cocktails-bar.mp4"></video>
           <span class="vid-tag">Bar et cocktails</span>
           <div class="vid-info">Préparation de cocktails<span>0:18</span></div>
           <button type="button" class="vid-play" aria-label="Lire la vidéo : Bar et cocktails, Préparation de cocktails"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></i></button>
         </article>
         <article class="vid-card">
-          <video muted loop playsinline preload="none" poster="assets/videos/jeu-concours.jpg" src="assets/videos/jeu-concours.mp4"></video>
+          <video aria-hidden="true" tabindex="-1" muted loop playsinline preload="none" poster="assets/videos/jeu-concours.jpg" src="assets/videos/jeu-concours.mp4"></video>
           <span class="vid-tag">Jeu concours</span>
           <div class="vid-info">Vidéo de jeu concours<span>0:37</span></div>
           <button type="button" class="vid-play" aria-label="Lire la vidéo : Jeu concours, Vidéo de jeu concours"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></i></button>
@@ -1729,7 +1739,10 @@ window.addEventListener('load', () => {
   }
   closeBtn.addEventListener('click', closeModal);
   modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeModal();
+    else if (e.key === 'Tab' && modal.classList.contains('is-open')) { e.preventDefault(); closeBtn.focus(); }
+  });
 
   blocks.forEach(function (block) {
     block.querySelectorAll('.vid-card').forEach(function (card) {
