@@ -626,6 +626,37 @@
     .fan-cap b { display: block; font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1.05rem; color: #fff; }
     .fan-cap span { display: block; margin-top: 3px; font-size: 0.77rem; color: rgba(255,255,255,0.72); }
     @media (hover: none) { .fan-cap { opacity: 1; } }
+    .fan-card { cursor: pointer; }
+    .fan-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .pic-modal {
+      position: fixed; inset: 0; z-index: 1000;
+      display: none; align-items: center; justify-content: center; flex-direction: column; gap: 0.9rem;
+      padding: 1rem;
+      background: rgba(27,18,20,0.78);
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    }
+    .pic-modal.is-open { display: flex; }
+    .pic-modal-box {
+      position: relative; max-width: 94vw;
+      border-radius: 22px; overflow: hidden; background: #000;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    }
+    .pic-modal-box img { display: block; max-width: 94vw; max-height: 78vh; width: auto; height: auto; }
+    .pic-modal-cap { color: #fff; text-align: center; }
+    .pic-modal-cap b { display: block; font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1.3rem; }
+    .pic-modal-cap span { display: block; margin-top: 2px; font-size: 0.85rem; color: rgba(255,255,255,0.75); }
+    .pic-modal-close {
+      all: unset; box-sizing: border-box; cursor: pointer;
+      position: absolute; top: 0.9rem; right: 0.9rem; z-index: 2;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.6rem 1.1rem; border-radius: 999px;
+      background: var(--fg); color: #fff; font-size: 0.9rem; font-weight: 600;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35); transition: background 0.3s;
+    }
+    .pic-modal-close:hover { background: var(--gold); }
+    .pic-modal-close:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .pic-modal-close svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2.4; fill: none; stroke-linecap: round; }
+    body.pic-lock { overflow: hidden; }
     .fan-nav { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1.5rem; }
     .fan-arrow {
       width: 3rem; height: 3rem; border-radius: 50%;
@@ -2335,6 +2366,7 @@ window.addEventListener('load', () => {
         }
       });
       prevVisible = new Set(map.keys());
+      cardEls.forEach((c, i) => { c.tabIndex = map.has(i) ? 0 : -1; });
 
       if (reduce) { teardown = null; return; }
 
@@ -2394,6 +2426,45 @@ window.addEventListener('load', () => {
         if (leaveTimer) clearTimeout(leaveTimer);
       };
     }
+
+
+    /* clic sur une photo : affichage en grand (l'animation au survol reste inchangée) */
+    const picModal = document.createElement('div');
+    picModal.className = 'pic-modal';
+    picModal.setAttribute('role', 'dialog'); picModal.setAttribute('aria-modal', 'true'); picModal.setAttribute('aria-label', 'Photo en grand');
+    picModal.innerHTML = '<div class="pic-modal-box"><img alt="" /><button type="button" class="pic-modal-close">Fermer <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="pic-modal-cap"><b></b><span></span></div>';
+    document.body.appendChild(picModal);
+    const picImg = picModal.querySelector('img'), picClose = picModal.querySelector('.pic-modal-close');
+    const picB = picModal.querySelector('.pic-modal-cap b'), picSpan = picModal.querySelector('.pic-modal-cap span');
+    let picFrom = null;
+    const openPic = card => {
+      if (isAnimating || parseFloat(getComputedStyle(card).opacity) < 0.5) return;
+      const img = card.querySelector('img'), cap = card.querySelector('.fan-cap');
+      picImg.src = img.currentSrc || img.src; picImg.alt = img.alt;
+      picB.textContent = cap ? cap.querySelector('b').textContent : '';
+      picSpan.textContent = cap ? cap.querySelector('span').textContent : '';
+      picFrom = card;
+      picModal.classList.add('is-open'); document.body.classList.add('pic-lock');
+      picClose.focus();
+    };
+    const closePic = () => {
+      if (!picModal.classList.contains('is-open')) return;
+      picModal.classList.remove('is-open'); document.body.classList.remove('pic-lock');
+      if (picFrom) picFrom.focus({ preventScroll: true });
+    };
+    picClose.addEventListener('click', closePic);
+    picModal.addEventListener('click', e => { if (e.target === picModal) closePic(); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closePic();
+      else if (e.key === 'Tab' && picModal.classList.contains('is-open')) { e.preventDefault(); picClose.focus(); }
+    });
+    cardEls.forEach(card => {
+      const cap = card.querySelector('.fan-cap b');
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-label', 'Voir la photo en grand' + (cap ? ' : ' + cap.textContent : ''));
+      card.addEventListener('click', () => openPic(card));
+      card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPic(card); } });
+    });
 
     ScrollTrigger.create({ trigger: container, start: 'top 85%', once: true, onEnter: render });
   })();

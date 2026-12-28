@@ -41,7 +41,7 @@ There is no pricing section and no platform marquee anymore (both were removed o
 
 **`#stats`** — heading + 4 pastel tiles (`.stat-tile`), each with an icon, a counter (`.counter[data-target]`) and a unit in `<sub>`. Counters are animated by the "Stats counter" block in the GSAP `load` listener. Inspired by 21st.dev "Numbers Stats Grid".
 
-**`#gallery`** ("Nos réalisations") — fan carousel (`.fan-layout` / `.fan-card`), a vanilla-JS port of the 21st.dev `card-fan-carousel` React component (GSAP; entry elastic animation, hover pushes neighbours aside, arrows + dots only if more than 7 cards). Without JS (`.js-ready` missing) cards fall back to a wrapped grid. Cards use the real photos in `assets/gallery/`; captions show on hover. To add a project, add another `<figure class="fan-card">`.
+**`#gallery`** ("Nos réalisations") — fan carousel (`.fan-layout` / `.fan-card`), a vanilla-JS port of the 21st.dev `card-fan-carousel` React component (GSAP; entry elastic animation, hover pushes neighbours aside, arrows + dots only if more than 7 cards). Without JS (`.js-ready` missing) cards fall back to a wrapped grid. Cards use the real photos in `assets/gallery/`; captions show on hover; a click opens the photo full size (`.pic-modal`, built in JS, Esc or backdrop closes). To add a project, add another `<figure class="fan-card">`.
 
 **`#values`** — 4 cards (`.v-card`): icon + `NN` marker with 4 small bars (`.v-bars`, one `.on`, previous ones `.lit`). Counter and bars animate on scroll; hover lifts the card with the CSS `translate` property (not `transform`, which GSAP owns).
 
