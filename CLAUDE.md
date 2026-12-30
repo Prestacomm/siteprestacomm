@@ -53,7 +53,7 @@ There is no pricing section and no platform marquee anymore (both were removed o
 
 ## Menu du haut
 
-Pastille flottante comme sur Agence Short : logo à gauche, **Accueil · Réalisations (→ `portfolio.html`) · Services · Avis clients** centrés (écarts égaux, centrage exact via `position:absolute` sur `.nav-links`), bouton « Prendre un rendez-vous » à droite. Jusqu'à 641 px les 4 liens restent dans la pastille (bouton « Prendre RDV » dès 860 px) ; en dessous de 640 px ils passent dans un menu déroulant (bouton rond `.nav-toggle`, petit script inline avant le script GSAP) et le bouton devient « Prendre RDV ». Le lien de la page courante porte `aria-current="page"`. Même menu dans les deux pages.
+Pastille flottante comme sur Agence Short : logo à gauche, **Accueil · Réalisations (→ `portfolio.html`) · Services · Nos plus (→ `nos-plus.html`) · Avis clients** centrés (écarts égaux, centrage exact via `position:absolute` sur `.nav-links`), bouton « Prendre un rendez-vous » à droite. Jusqu'à 641 px les 5 liens restent dans la pastille (bouton « Prendre RDV » dès 860 px) ; en dessous de 640 px ils passent dans un menu déroulant (bouton rond `.nav-toggle`, petit script inline avant le script GSAP) et le bouton devient « Prendre RDV ». Le lien de la page courante porte `aria-current="page"`. Même menu dans les deux pages.
 
 ## Footer and floating button
 
@@ -62,6 +62,10 @@ The footer is a brand-colour band (`.site-footer`: white logo via CSS filter, li
 ## Portfolio page
 
 **`portfolio.html`** is a second static page ("Nos réalisations": hero, masonry grid of photos, lightbox, client logo slider, closing CTA). It is generated from `index.html` by copying its whole `<style>` block (so the brand tokens and shared components are identical) plus a page-specific CSS block at the end. **If you change brand tokens, the nav, the footer or the logo slider in `index.html`, apply the same change in `portfolio.html`.** Add a project by adding a `<button class="pf-item" data-title="…" data-sub="…">` with an `<img>`; add `data-video="assets/gallery/clip.mp4"` (short mp4) or `data-youtube="VIDEO_ID"` to open a video in the lightbox instead of the photo. The home page links to it from the gallery section.
+
+## Page « Nos plus »
+
+**`nos-plus.html`** présente ce que fait Prestacomm en plus des réseaux sociaux : *Image et vidéo* (drone, photo et vidéo pour événements, photos de produits, reportages) et *Création et supports* (site internet, affiches, flyers, cartes de visite, cartes de remerciement). Cartes `.np-card` (pastel, couleur plus marquée au survol, aucun mouvement), CTA de fin repris de `portfolio.html`. Même menu/pied de page que les autres pages (lien « Nos plus » ajouté partout) ; un bouton « Découvrir nos plus » sous la grille des services de l'accueil y renvoie. Pour ajouter un service : copier une `<article class="np-card">` (le nombre de colonnes se règle avec `--cols` sur `.np-grid`). Pas de prix ni de délais affichés : ne pas en inventer.
 
 ## Vidéos (« En vidéo »)
 

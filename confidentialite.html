@@ -1387,6 +1387,9 @@
     .skip-link { position: fixed; left: 1rem; top: 0.8rem; z-index: 1000; background: var(--fg); color: var(--bg); padding: 0.7rem 1.1rem; border-radius: 999px; font-weight: 600; font-size: 0.9rem; text-decoration: none; transform: translateY(-200%); transition: transform 0.2s; }
     .skip-link:focus { transform: none; outline: 3px solid var(--accent); outline-offset: 2px; }
     .sf-links a, .sf-legal a { display: inline-block; padding: 0.55rem 0.3rem; }
+    /* menu à 5 liens : on resserre un peu entre 641 et 800 px pour qu'il ne touche pas le bouton */
+    @media (min-width: 641px) and (max-width: 800px) { .nav-links { gap: 1.2rem; } .nav-links a { font-size: 0.84rem; } }
+    @media (min-width: 641px) and (max-width: 700px) { .nav-links { gap: 0.8rem; } .nav-links a { font-size: 0.8rem; } }
   </style>
 </head>
 <body>
@@ -1398,6 +1401,7 @@
     <li><a href="index.html">Accueil</a></li>
     <li><a href="portfolio.html">Réalisations</a></li>
     <li><a href="index.html#services">Services</a></li>
+    <li><a href="nos-plus.html">Nos plus</a></li>
     <li><a href="index.html#testimonials">Avis clients</a></li>
   </ul>
   <a href="index.html#booking" class="nav-rdv"><span class="nav-cta-long">Prendre un rendez-vous</span><span class="nav-cta-short">Prendre RDV</span></a>
@@ -1454,6 +1458,7 @@
     <nav class="sf-links" aria-label="Pied de page">
       <a href="index.html">Accueil</a>
       <a href="index.html#services">Services</a>
+      <a href="nos-plus.html">Nos plus</a>
       <a href="portfolio.html">Réalisations</a>
       <a href="index.html#process">Méthode</a>
       <a href="index.html#testimonials">Avis clients</a>
