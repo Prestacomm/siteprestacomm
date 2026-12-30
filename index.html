@@ -571,27 +571,6 @@
       color: var(--mid);
       line-height: 1.65;
     }
-    .s-arrow {
-      position: absolute;
-      bottom: 1.75rem; right: 1.75rem;
-      width: 34px; height: 34px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--mid);
-      transition: background 0.25s, border-color 0.25s, color 0.25s;
-    }
-    .s-card:hover .s-arrow {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-    .s-card.hero-card .s-arrow {
-      border-color: rgba(253,234,173,0.3);
-      color: rgba(253,234,173,0.7);
-    }
 
     /* ── GALLERY ──────────────────────────── */
     #gallery { background: var(--bg); }
@@ -1364,6 +1343,13 @@
     .s-card:nth-child(3) { background: var(--coral-wash); }
     .s-card::after { display: none; }
     .s-card:hover { transform: translateY(-4px); border-color: transparent; }
+    /* Survol des blocs de services : seule la couleur change, rien ne bouge */
+    .s-card { transition: background-color 0.4s ease; }
+    .s-card:hover, .s-card.hero-card:hover { transform: none; border-color: transparent; }
+    .s-card:hover { background: var(--paper); }
+    .s-card:nth-child(2):hover, .s-card:nth-child(5):hover { background: #D2E1F9; }
+    .s-card:nth-child(3):hover { background: #F9D1D8; }
+    .s-card.hero-card:hover { background: #95122F; }
     .s-icon { border-radius: 14px; background: rgba(255,255,255,0.7); color: var(--fg); }
     .s-card.hero-card .s-icon { background: rgba(255,255,255,0.14); }
     .t-card { border-color: var(--border); }
@@ -1594,11 +1580,6 @@
           <li>Montage Reels & motion</li>
           <li>Direction artistique</li>
         </ul>
-        <div class="s-arrow">
-          <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
-            <path d="M2 6.5h9M7.5 3l3.5 3.5L7.5 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
       </div>
 
       <div class="s-card reveal">
@@ -1617,11 +1598,6 @@
           <li>Meta Ads + Google Ads</li>
           <li>Optimisation du ROI continu</li>
         </ul>
-        <div class="s-arrow">
-          <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
-            <path d="M2 6.5h9M7.5 3l3.5 3.5L7.5 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
       </div>
 
       <div class="s-card reveal">
@@ -1637,11 +1613,6 @@
           <li>Gestion avis Google</li>
           <li>Animation de communauté</li>
         </ul>
-        <div class="s-arrow">
-          <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
-            <path d="M2 6.5h9M7.5 3l3.5 3.5L7.5 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
       </div>
 
       <div class="s-card reveal">
@@ -1658,11 +1629,6 @@
           <li>Analyses de performance</li>
           <li>Ajustements stratégiques</li>
         </ul>
-        <div class="s-arrow">
-          <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
-            <path d="M2 6.5h9M7.5 3l3.5 3.5L7.5 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
       </div>
     </div>
   </div>
