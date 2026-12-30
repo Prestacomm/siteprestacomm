@@ -78,4 +78,4 @@ Bloc `.vid-block` présent sur l'accueil (sous le carrousel de `#gallery`) et su
 ## Working notes
 
 - In the sandbox the GSAP CDN may be blocked; when testing animations locally, intercept `gsap.min.js` / `ScrollTrigger.min.js` with copies from npm (`gsap@3.12.5`).
-- Statistics in `#stats` (20+, 47 %, 4 M+, 96 %) and the sample copy of the section headings are placeholders to confirm with the client.
+- Statistics in `#stats` (20+, 4 M+ unverified; 30 000+ "nouveaux abonnés cette année" = figure given by the client (NOT confirmed by Metricool, which only shows ≈ 3 200 gained since 18 Oct 2026; total followers of client accounts ≈ 48 000); 100 % clients kept; "4 M+" views is NOT supported (Metricool ≈ 830 000 Instagram views, organic + paid)) and the sample copy of the section headings are placeholders to confirm with the client.
