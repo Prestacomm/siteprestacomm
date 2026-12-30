@@ -1555,6 +1555,23 @@
     .pic-modal-close:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
     .pic-modal-close svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2.4; fill: none; stroke-linecap: round; }
     body.pic-lock { overflow: hidden; }
+    /* sites réalisés */
+    .np-sites-title { font-family: 'Inter Tight', sans-serif; font-weight: 700; letter-spacing: -0.02em; font-size: 1.5rem; color: var(--fg); margin: 0 0 1.4rem; }
+    .np-sites { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-bottom: 3.8rem; }
+    .np-site { display: flex; flex-direction: column; text-decoration: none; color: inherit; border-radius: var(--r-card); background: #fff; padding: 0.9rem 0.9rem 1.6rem; transition: background-color 0.4s ease; box-shadow: 0 26px 50px -36px rgba(124,15,39,0.55); }
+    .np-site:hover { background: #FCE4E7; }
+    .np-site:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .np-browser { border-radius: 14px; overflow: hidden; background: #F4F0EB; border: 1px solid rgba(124,15,39,0.1); }
+    .np-browser-bar { display: flex; align-items: center; gap: 5px; padding: 8px 10px; }
+    .np-browser-bar i { width: 7px; height: 7px; border-radius: 50%; background: #e0b9bf; }
+    .np-browser-bar b { flex: 1; margin-left: 8px; padding: 2px 10px; border-radius: 6px; background: #fff; color: var(--mid); font-weight: 500; font-size: 0.68rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .np-browser img { display: block; width: 100%; aspect-ratio: 1200 / 500; object-fit: cover; object-position: top; transition: scale 0.6s ease; }
+    .np-site:hover .np-browser img { scale: 1.04; }
+    .np-site-info { padding: 1.3rem 0.8rem 0; }
+    .np-site-info h4 { font-family: 'Inter Tight', sans-serif; font-weight: 700; letter-spacing: -0.02em; font-size: 1.2rem; color: var(--fg); margin: 0 0 0.4rem; }
+    .np-site-info p { margin: 0 0 1rem; font-size: 0.93rem; line-height: 1.6; color: var(--mid); }
+    @media (max-width: 1000px) { .np-sites { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 640px) { .np-sites { grid-template-columns: 1fr; } }
     @media (max-width: 900px) {
       .np-row, .np-row--flip { grid-template-columns: 1fr; }
       .np-row--flip .np-media { order: 0; }
@@ -1645,6 +1662,21 @@
     <div class="np-wrap">
       <h2 class="np-h2" id="np-h-sup">Création et supports</h2>
       <p class="np-intro">Tout ce qu’il faut pour que votre image soit cohérente, en ligne comme sur papier.</p>
+      <h3 class="np-sites-title">Des sites que nous avons créés</h3>
+      <div class="np-sites">
+        <a class="np-site reveal" href="https://www.foie-gras-quillot.com/" target="_blank" rel="noopener" aria-label="Voir le site Foie Gras Quillot (s’ouvre dans un nouvel onglet)">
+          <div class="np-browser"><div class="np-browser-bar" aria-hidden="true"><i></i><i></i><i></i><b>foie-gras-quillot.com</b></div><img src="assets/sites/foie-gras-quillot.jpg" alt="Page d’accueil du site Foie Gras Quillot" loading="lazy" /></div>
+          <div class="np-site-info"><h4>Foie Gras Quillot</h4><p>Boutique en ligne de foie gras, rillettes, pâtés et plats cuisinés, avec les recettes et les marchés de la maison.</p><span class="np-link">Voir le site <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M4 10l6-6M5 4h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        </a>
+        <a class="np-site reveal" href="https://www.ohmypopshop.fr/" target="_blank" rel="noopener" aria-label="Voir le site Oh My Pop (s’ouvre dans un nouvel onglet)">
+          <div class="np-browser"><div class="np-browser-bar" aria-hidden="true"><i></i><i></i><i></i><b>ohmypopshop.fr</b></div><img src="assets/sites/oh-my-pop.jpg" alt="Page d’accueil du site Oh My Pop" loading="lazy" /></div>
+          <div class="np-site-info"><h4>Oh My Pop</h4><p>La boutique en ligne du pop-corn artisanal d’Agen : les recettes, l’histoire de l’atelier et la commande.</p><span class="np-link">Voir le site <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M4 10l6-6M5 4h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        </a>
+        <a class="np-site reveal" href="https://www.hotel-le-dauphin-orleans.com/" target="_blank" rel="noopener" aria-label="Voir le site Hôtel Le Dauphin (s’ouvre dans un nouvel onglet)">
+          <div class="np-browser"><div class="np-browser-bar" aria-hidden="true"><i></i><i></i><i></i><b>hotel-le-dauphin-orleans.com</b></div><img src="assets/sites/hotel-le-dauphin.jpg" alt="Page d’accueil du site Hôtel Le Dauphin" loading="lazy" /></div>
+          <div class="np-site-info"><h4>Hôtel Le Dauphin</h4><p>Le site de l’hôtel : chambres, services, galerie photos et réservation.</p><span class="np-link">Voir le site <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M4 10l6-6M5 4h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        </a>
+      </div>
       <div class="np-bento">
       <article class="np-tile np-tile--wide reveal">
         <div class="np-stage"><div class="mk-site" aria-hidden="true"><div class="mk-bar"><i></i><i></i><i></i><b></b></div><div class="mk-nav"><div class="lg"></div><span></span><span></span><span></span><div class="btn"></div></div><div class="mk-hero"><div><div class="t1"></div><div class="t2"></div><div class="t3"></div><div class="t3" style="width:70%"></div><div class="t4"></div></div><div class="ph"></div></div><div class="mk-cards"><i></i><i></i><i></i></div></div></div>
