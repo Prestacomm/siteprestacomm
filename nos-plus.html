@@ -1456,28 +1456,99 @@
     .sf-links a, .sf-legal a { display: inline-block; padding: 0.55rem 0.3rem; }
 
     /* ── Page « Nos plus » ── */
-    .np-section { padding: 3.5rem 5vw 0; max-width: 1300px; margin: 0 auto; }
-    .np-section--last { padding-bottom: 4.5rem; }
-    .np-h2 { font-family: 'Inter Tight', sans-serif; font-weight: 700; letter-spacing: -0.03em; font-size: clamp(1.6rem, 3vw, 2.3rem); color: var(--fg); margin: 0 0 1.6rem; }
-    .np-grid { --cols: 4; --gap: 1.1rem; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }
-    .np-grid--3 { --cols: 3; }
-    .np-card { flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); }
-    @media (max-width: 1000px) { .np-grid, .np-grid--3 { --cols: 2; } }
-    @media (max-width: 600px) { .np-grid, .np-grid--3 { --cols: 1; } }
-    .np-card { background: #fff; border-radius: var(--r-card); padding: 2.2rem; transition: background-color 0.4s ease; }
-    .np-card:nth-child(4n+1) { background: #E4EDFB; }
-    .np-card:nth-child(4n+2) { background: #FCE4E7; }
-    .np-card:nth-child(4n+3) { background: #FEF1CB; }
-    .np-card:nth-child(4n+4) { background: #fff; }
-    .np-card:nth-child(4n+1):hover { background: #BFD5F6; }
-    .np-card:nth-child(4n+2):hover { background: #F5B9C5; }
-    .np-card:nth-child(4n+3):hover { background: #FBE7A8; }
-    .np-card:nth-child(4n+4):hover { background: #E9E2D8; }
-    .np-icon { width: 46px; height: 46px; border-radius: 14px; background: rgba(255,255,255,0.75); color: var(--fg); display: flex; align-items: center; justify-content: center; margin-bottom: 1.6rem; }
-    .np-title { font-family: 'Inter Tight', sans-serif; font-weight: 700; letter-spacing: -0.02em; font-size: 1.25rem; color: var(--fg); margin: 0 0 0.6rem; }
-    .np-card:nth-child(4n+4) .np-icon { background: #F4F0EB; }
-    .np-text { font-size: 0.95rem; line-height: 1.65; color: var(--mid); margin: 0; }
     .pf-hero { padding-bottom: 0.5rem; }
+    .np-wrap { max-width: 1240px; margin: 0 auto; padding: 0 5vw; }
+    .np-h2 { font-family: 'Inter Tight', sans-serif; font-weight: 700; letter-spacing: -0.03em; font-size: clamp(1.9rem, 3.6vw, 2.9rem); color: var(--fg); margin: 0 0 0.6rem; }
+    .np-intro { color: var(--mid); max-width: 52ch; margin: 0 0 2.4rem; line-height: 1.65; }
+    .np-block { padding-top: 4.5rem; }
+    .np-block--create { padding-bottom: 4.5rem; }
+
+    /* lignes « image + texte » */
+    .np-row { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.6rem, 5vw, 4.5rem); align-items: center; margin-bottom: clamp(3.4rem, 7vw, 5.5rem); }
+    .np-row:last-child { margin-bottom: 0; }
+    .np-row--flip .np-media { order: 2; }
+    .np-media { position: relative; border-radius: var(--r-card); overflow: hidden; background: var(--bg-3); aspect-ratio: 4 / 5; max-height: 560px; box-shadow: 0 30px 60px -34px rgba(124,15,39,0.55); }
+    .np-media img, .np-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .np-media--duo { aspect-ratio: auto; background: none; box-shadow: none; overflow: visible; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+    .np-media--duo figure { margin: 0; position: relative; aspect-ratio: 3 / 4; border-radius: 24px; overflow: hidden; box-shadow: 0 26px 50px -30px rgba(124,15,39,0.6); }
+    .np-media--duo figure:nth-child(2) { margin-top: 2.6rem; }
+    .np-media--duo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .np-media-tag { position: absolute; left: 1rem; bottom: 1rem; z-index: 2; padding: 0.4rem 0.8rem; border-radius: 999px; background: rgba(255,255,255,0.92); color: var(--fg); font-size: 0.78rem; font-weight: 600; box-shadow: 0 4px 14px rgba(0,0,0,0.15); }
+    .np-num { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.15rem; color: var(--gold); margin: 0 0 0.4rem; }
+    .np-row h3 { font-family: 'Inter Tight', sans-serif; font-weight: 700; letter-spacing: -0.03em; font-size: clamp(1.7rem, 3vw, 2.4rem); color: var(--fg); margin: 0 0 0.9rem; line-height: 1.1; }
+    .np-row p.np-lead { color: var(--mid); font-size: 1.04rem; line-height: 1.7; margin: 0 0 1.4rem; max-width: 46ch; }
+    .np-list { list-style: none; padding: 0; margin: 0 0 1.8rem; display: grid; gap: 0.7rem; }
+    .np-list li { position: relative; padding-left: 1.7rem; color: var(--fg); font-weight: 500; font-size: 0.97rem; }
+    .np-list li::before { content: ''; position: absolute; left: 0; top: 0.45em; width: 0.9rem; height: 0.9rem; border-radius: 50%; background: var(--gold); opacity: 0.9; box-shadow: 0 0 0 5px rgba(230,79,97,0.14); }
+    .np-link { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--fg); font-weight: 600; text-decoration: none; border-bottom: 1.5px solid rgba(124,15,39,0.3); padding-bottom: 2px; transition: gap 0.25s, border-color 0.25s; }
+    .np-link:hover { gap: 0.85rem; border-color: var(--fg); }
+
+    /* tuiles « création et supports » */
+    .np-bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+    .np-tile { border-radius: var(--r-card); padding: 1.1rem 1.1rem 1.9rem; background: #fff; transition: background-color 0.4s ease; display: flex; flex-direction: column; }
+    .np-tile--wide { grid-column: span 2; }
+    .np-tile:nth-child(1) { background: #E4EDFB; } .np-tile:nth-child(1):hover { background: #BFD5F6; }
+    .np-tile:nth-child(2) { background: #FCE4E7; } .np-tile:nth-child(2):hover { background: #F5B9C5; }
+    .np-tile:nth-child(3) { background: #FEF1CB; } .np-tile:nth-child(3):hover { background: #FBE7A8; }
+    .np-tile:nth-child(4) { background: #fff; } .np-tile:nth-child(4):hover { background: #E9E2D8; }
+    .np-tile:nth-child(5) { background: #E4EDFB; } .np-tile:nth-child(5):hover { background: #BFD5F6; }
+    .np-stage { height: 250px; border-radius: 20px; background: rgba(255,255,255,0.55); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; margin-bottom: 1.4rem; }
+    .np-tile h3 { font-family: 'Inter Tight', sans-serif; font-weight: 700; letter-spacing: -0.02em; font-size: 1.3rem; color: var(--fg); margin: 0 0.9rem 0.5rem; }
+    .np-tile p { margin: 0 0.9rem; font-size: 0.95rem; line-height: 1.65; color: var(--mid); }
+
+    /* maquettes dessinées en CSS */
+    .np-tile--wide .np-stage { height: 300px; }
+    .mk-site { width: min(78%, 380px); border-radius: 14px; background: #fff; box-shadow: 0 22px 44px -22px rgba(124,15,39,0.55); overflow: hidden; transform: rotate(-1.5deg); }
+    .mk-bar { display: flex; align-items: center; gap: 5px; padding: 8px 10px; background: #F4F0EB; }
+    .mk-bar i { width: 7px; height: 7px; border-radius: 50%; background: #e0b9bf; }
+    .mk-bar b { flex: 1; height: 9px; border-radius: 5px; background: #fff; margin-left: 8px; }
+    .mk-nav { display: flex; align-items: center; gap: 8px; padding: 10px 14px; }
+    .mk-nav .lg { width: 38px; height: 12px; border-radius: 4px; background: var(--fg); }
+    .mk-nav span { height: 5px; width: 26px; border-radius: 3px; background: #e6cfd3; }
+    .mk-nav .btn { margin-left: auto; width: 46px; height: 14px; border-radius: 8px; background: var(--gold); }
+    .mk-hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 12px; padding: 6px 14px 16px; align-items: center; }
+    .mk-hero .t1 { height: 12px; width: 90%; border-radius: 4px; background: var(--fg); margin-bottom: 8px; }
+    .mk-hero .t2 { height: 12px; width: 62%; border-radius: 4px; background: var(--fg); margin-bottom: 12px; }
+    .mk-hero .t3 { height: 5px; width: 85%; border-radius: 3px; background: #e6cfd3; margin-bottom: 5px; }
+    .mk-hero .t4 { height: 14px; width: 56px; border-radius: 8px; background: var(--fg); margin-top: 12px; }
+    .mk-hero .ph { aspect-ratio: 1; border-radius: 12px; background: linear-gradient(135deg, #87AFE9, #E64F61); }
+    .mk-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 14px 14px; }
+    .mk-cards i { height: 34px; border-radius: 8px; background: #FCE4E7; } .mk-cards i:nth-child(2) { background: #E4EDFB; } .mk-cards i:nth-child(3) { background: #FEF1CB; }
+    .mk-poster { width: 150px; aspect-ratio: 3 / 4.2; border-radius: 10px; background: var(--fg); color: #FDEAAD; padding: 16px 14px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 22px 40px -20px rgba(124,15,39,0.7); transform: rotate(2.5deg); }
+    .mk-poster .big { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1.7rem; line-height: 0.95; }
+    .mk-poster .big em { color: var(--gold); }
+    .mk-poster .line { height: 4px; border-radius: 2px; background: rgba(253,234,173,0.45); margin-top: 6px; }
+    .mk-poster .dot { width: 30px; height: 30px; border-radius: 50%; background: var(--gold); }
+    .mk-flyer { width: 132px; aspect-ratio: 1 / 1.41; border-radius: 8px; background: #fff; box-shadow: 0 22px 40px -22px rgba(124,15,39,0.55); overflow: hidden; transform: rotate(-3deg); position: relative; }
+    .mk-flyer .top { height: 38%; background: linear-gradient(135deg, #87AFE9, #E64F61); }
+    .mk-flyer .body { padding: 12px 11px; }
+    .mk-flyer .h { height: 8px; width: 70%; border-radius: 3px; background: var(--fg); margin-bottom: 9px; }
+    .mk-flyer .l { height: 4px; border-radius: 2px; background: #e6cfd3; margin-bottom: 5px; } .mk-flyer .l:nth-child(3) { width: 80%; }
+    .mk-flyer .cta { position: absolute; left: 11px; bottom: 11px; height: 14px; width: 46px; border-radius: 8px; background: var(--gold); }
+    .mk-flyer.back { position: absolute; transform: rotate(7deg) translate(34px, 6px); opacity: 0.85; }
+    .mk-bc { width: 190px; aspect-ratio: 1.75 / 1; border-radius: 10px; box-shadow: 0 20px 36px -20px rgba(124,15,39,0.6); padding: 14px; position: absolute; }
+    .mk-bc.front { background: var(--fg); transform: rotate(-6deg) translate(-26px, -22px); color: #FDEAAD; display: flex; flex-direction: column; justify-content: space-between; }
+    .mk-bc.front .lg { width: 34px; height: 34px; border-radius: 50%; background: var(--gold); }
+    .mk-bc.front .ln { height: 5px; width: 60%; border-radius: 3px; background: rgba(253,234,173,0.5); }
+    .mk-bc.back { background: #fff; transform: rotate(5deg) translate(24px, 24px); display: flex; flex-direction: column; justify-content: center; gap: 7px; }
+    .mk-bc.back i { display: block; height: 6px; border-radius: 3px; background: #e6cfd3; } .mk-bc.back i:first-child { width: 55%; background: var(--fg); height: 8px; } .mk-bc.back i:last-child { width: 40%; }
+    .mk-thanks { width: 170px; aspect-ratio: 1.3 / 1; border-radius: 12px; background: #FDEAAD; box-shadow: 0 22px 40px -22px rgba(124,15,39,0.55); transform: rotate(-2.5deg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; border: 6px solid #fff; }
+    .mk-thanks b { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; font-size: 2rem; line-height: 1; color: var(--fg); }
+    .mk-thanks svg { width: 26px; height: 26px; color: var(--gold); }
+    .mk-thanks i { display: block; height: 4px; width: 56px; border-radius: 2px; background: rgba(124,15,39,0.25); }
+
+    @media (max-width: 900px) {
+      .np-row, .np-row--flip { grid-template-columns: 1fr; }
+      .np-row--flip .np-media { order: 0; }
+      .np-media { aspect-ratio: 4 / 4.4; max-height: 480px; }
+      .np-row { gap: 1.6rem; margin-bottom: 4.6rem; }
+      .np-bento { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .np-bento { grid-template-columns: 1fr; }
+      .np-tile--wide { grid-column: auto; }
+      .np-media--duo figure:nth-child(2) { margin-top: 1.4rem; }
+    }
     /* menu à 5 liens : on resserre un peu entre 641 et 800 px pour qu'il ne touche pas le bouton */
     @media (min-width: 641px) and (max-width: 800px) { .nav-links { gap: 1.2rem; } .nav-links a { font-size: 0.84rem; } }
     @media (min-width: 641px) and (max-width: 700px) { .nav-links { gap: 0.8rem; } .nav-links a { font-size: 0.8rem; } }
@@ -1505,60 +1576,84 @@
 </header>
 
 <main id="main" tabindex="-1">
-  <section class="np-section" aria-labelledby="np-h-img">
-    <h2 class="np-h2" id="np-h-img">Image et vidéo</h2>
-    <div class="np-grid">
-      <article class="np-card reveal">
-        <div class="np-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2.4"/><circle cx="19" cy="6" r="2.4"/><circle cx="5" cy="18" r="2.4"/><circle cx="19" cy="18" r="2.4"/><rect x="9" y="9.5" width="6" height="5" rx="1.6"/><path d="M7 7.6l2.6 2.4M17 7.6L14.4 10M7 16.4l2.6-2.4M17 16.4L14.4 14"/></svg></div>
-        <h3 class="np-title">Drone</h3>
-        <p class="np-text">Des vues aériennes de votre lieu, de votre domaine ou de votre événement, en photo comme en vidéo, pour un rendu qui marque.</p>
-      </article>
-      <article class="np-card reveal">
-        <div class="np-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M12 12.6l1 2 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3z"/></svg></div>
-        <h3 class="np-title">Photo et vidéo pour événements</h3>
-        <p class="np-text">Soirées, inaugurations, portes ouvertes : nous captons les meilleurs moments et vous livrons des contenus prêts à publier.</p>
-      </article>
-      <article class="np-card reveal">
-        <div class="np-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.2v9.6L12 21l-8-4.2V7.2z"/><path d="M4 7.2l8 4.3 8-4.3M12 11.5V21"/></svg></div>
-        <h3 class="np-title">Photos de produits</h3>
-        <p class="np-text">Des photos soignées de vos produits, mises en scène pour donner envie, sur vos réseaux comme sur votre site.</p>
-      </article>
-      <article class="np-card reveal">
-        <div class="np-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6.5" width="13" height="11" rx="2.6"/><path d="M16 11l5-3v8l-5-3z"/></svg></div>
-        <h3 class="np-title">Reportages</h3>
-        <p class="np-text">Un regard sur votre quotidien, vos équipes et votre savoir-faire, en photo et en vidéo.</p>
-      </article>
+  <section class="np-block" aria-labelledby="np-h-img">
+    <div class="np-wrap">
+      <h2 class="np-h2" id="np-h-img">Image et vidéo</h2>
+      <p class="np-intro">Des prises de vue pensées pour vos réseaux, votre site et vos supports.</p>
+      <div class="np-row reveal">
+        <div class="np-media"><video muted loop playsinline preload="none" poster="assets/videos/oree-des-chenes.jpg" src="assets/videos/oree-des-chenes.mp4" aria-hidden="true" tabindex="-1"></video><span class="np-media-tag">Vue aérienne · L’Orée des Chênes</span></div>
+        <div class="np-text">
+          <p class="np-num">01</p>
+          <h3>Drone</h3>
+          <p class="np-lead">Des vues aériennes de votre lieu, de votre domaine ou de votre événement : un angle que l’on n’obtient pas au sol, pour montrer l’ampleur et le cadre de votre activité.</p>
+          <ul class="np-list"><li>Vues aériennes de votre lieu ou de votre domaine</li><li>Photos et vidéos depuis le ciel</li><li>Idéal pour hôtels, domaines, événements et commerces</li></ul>
+        <a class="np-link" href="portfolio.html">Voir nos réalisations <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+      <div class="np-row np-row--flip reveal">
+        <div class="np-media"><video muted loop playsinline preload="none" poster="assets/videos/tuilerie-jpo.jpg" src="assets/videos/tuilerie-jpo.mp4" aria-hidden="true" tabindex="-1"></video><span class="np-media-tag">Journée portes ouvertes</span></div>
+        <div class="np-text">
+          <p class="np-num">02</p>
+          <h3>Photo et vidéo pour événements</h3>
+          <p class="np-lead">Soirées, inaugurations, portes ouvertes : nous couvrons votre événement sur place et vous livrons des contenus prêts à être publiés sur vos réseaux.</p>
+          <ul class="np-list"><li>Reportage photo et vidéo sur place</li><li>Formats pensés pour les réseaux sociaux</li><li>Les temps forts, les ambiances et les visages de votre journée</li></ul>
+        <a class="np-link" href="portfolio.html">Voir nos réalisations <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+      <div class="np-row reveal">
+        <div class="np-media np-media--duo"><figure><img src="assets/gallery/popcorn-pot.jpg" alt="Pot de pop-corn caramel tenu au bord d’une piscine" loading="lazy" /></figure><figure><img src="assets/gallery/vin-porte-chic.jpg" alt="Bouteille de vin rouge et verre sur une table sombre" loading="lazy" /></figure></div>
+        <div class="np-text">
+          <p class="np-num">03</p>
+          <h3>Photos de produits</h3>
+          <p class="np-lead">Des photos soignées de vos produits, mises en scène pour donner envie : pour vos réseaux, votre site, vos catalogues et vos étiquettes.</p>
+          <ul class="np-list"><li>Mise en scène et ambiance adaptées à votre univers</li><li>Photos prêtes pour les réseaux, le site et l’impression</li><li>Du packshot propre à la photo d’ambiance</li></ul>
+          <a class="np-link" href="portfolio.html">Voir nos réalisations <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+      <div class="np-row np-row--flip reveal">
+        <div class="np-media"><video muted loop playsinline preload="none" poster="assets/videos/reel-dordogne.jpg" src="assets/videos/reel-dordogne.mp4" aria-hidden="true" tabindex="-1"></video><span class="np-media-tag">Reportage · Dordogne</span></div>
+        <div class="np-text">
+          <p class="np-num">04</p>
+          <h3>Reportages</h3>
+          <p class="np-lead">Un regard sur votre quotidien, vos équipes et votre savoir-faire : nous racontons ce que vous faites, en photo et en vidéo, avec un vrai point de vue.</p>
+          <ul class="np-list"><li>Portraits de vos équipes et de vos lieux</li><li>Récit en photo et en vidéo, format Reel</li><li>Contenu authentique, au plus près de votre activité</li></ul>
+        <a class="np-link" href="portfolio.html">Voir nos réalisations <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="np-section np-section--last" aria-labelledby="np-h-sup">
-    <h2 class="np-h2" id="np-h-sup">Création et supports</h2>
-    <div class="np-grid np-grid--3">
-      <article class="np-card reveal">
-        <div class="np-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M3 9.5h18"/><circle cx="6.4" cy="7" r=".6" fill="currentColor"/><circle cx="8.6" cy="7" r=".6" fill="currentColor"/><path d="M7 13.5h6M7 16h4"/></svg></div>
-        <h3 class="np-title">Création de site internet</h3>
-        <p class="np-text">Un site clair, à l'image de votre activité, qui présente vos services et facilite la prise de contact.</p>
+  <section class="np-block np-block--create" aria-labelledby="np-h-sup">
+    <div class="np-wrap">
+      <h2 class="np-h2" id="np-h-sup">Création et supports</h2>
+      <p class="np-intro">Tout ce qu’il faut pour que votre image soit cohérente, en ligne comme sur papier.</p>
+      <div class="np-bento">
+      <article class="np-tile np-tile--wide reveal">
+        <div class="np-stage"><div class="mk-site" aria-hidden="true"><div class="mk-bar"><i></i><i></i><i></i><b></b></div><div class="mk-nav"><div class="lg"></div><span></span><span></span><span></span><div class="btn"></div></div><div class="mk-hero"><div><div class="t1"></div><div class="t2"></div><div class="t3"></div><div class="t3" style="width:70%"></div><div class="t4"></div></div><div class="ph"></div></div><div class="mk-cards"><i></i><i></i><i></i></div></div></div>
+        <h3>Création de site internet</h3>
+        <p>Un site clair, à l’image de votre activité, qui présente vos services, vos réalisations et facilite la prise de contact.</p>
       </article>
-      <article class="np-card reveal">
-        <div class="np-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="3" width="13" height="18" rx="2.2"/><path d="M8.5 7h7M8.5 10.5h7M8.5 14h4"/></svg></div>
-        <h3 class="np-title">Affiches</h3>
-        <p class="np-text">Des affiches soignées pour annoncer un événement, une offre ou une ouverture.</p>
+      <article class="np-tile reveal">
+        <div class="np-stage"><div class="mk-poster" aria-hidden="true"><div><div class="big">Votre <em>événement</em></div><div class="line" style="width:70%"></div><div class="line" style="width:50%"></div></div><div class="dot"></div></div></div>
+        <h3>Affiches</h3>
+        <p>Des affiches soignées pour annoncer un événement, une offre ou une ouverture.</p>
       </article>
-      <article class="np-card reveal">
-        <div class="np-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h8.5l3 3V20a1.2 1.2 0 0 1-1.2 1.2H7A1.2 1.2 0 0 1 5.8 20V4.7A1.2 1.2 0 0 1 7 3.5z"/><path d="M15.5 3.5v3h3M9 11h6M9 14.5h6M9 18h3.5"/></svg></div>
-        <h3 class="np-title">Flyers</h3>
-        <p class="np-text">Des flyers à distribuer ou à déposer chez vos partenaires, dans le même esprit que vos réseaux.</p>
+      <article class="np-tile reveal">
+        <div class="np-stage"><div class="mk-flyer back" aria-hidden="true"><div class="top" style="background:linear-gradient(135deg,#E64F61,#FDEAAD)"></div></div><div class="mk-flyer" aria-hidden="true"><div class="top"></div><div class="body"><div class="h"></div><div class="l"></div><div class="l"></div><div class="l"></div></div><div class="cta"></div></div></div>
+        <h3>Flyers</h3>
+        <p>Des flyers à distribuer ou à déposer chez vos partenaires, dans le même esprit que vos réseaux.</p>
       </article>
-      <article class="np-card reveal">
-        <div class="np-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="6" width="18.4" height="12" rx="2.6"/><circle cx="8.3" cy="11" r="1.6"/><path d="M6 15c.5-1.4 1.4-2 2.3-2s1.8.6 2.3 2M13.5 10h4.5M13.5 13h3"/></svg></div>
-        <h3 class="np-title">Cartes de visite</h3>
-        <p class="np-text">Des cartes de visite à votre image, pour laisser une trace après chaque rencontre.</p>
+      <article class="np-tile reveal">
+        <div class="np-stage"><div class="mk-bc back" aria-hidden="true"><i></i><i style="width:70%;height:5px"></i><i></i></div><div class="mk-bc front" aria-hidden="true"><div class="lg"></div><div><div class="ln"></div><div class="ln" style="width:40%;margin-top:6px"></div></div></div></div>
+        <h3>Cartes de visite</h3>
+        <p>Des cartes de visite à votre image, pour laisser une trace après chaque rencontre.</p>
       </article>
-      <article class="np-card reveal">
-        <div class="np-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.6"/><path d="M3.6 7.5L12 13l8.4-5.5"/><path d="M12 17.2c-1.9-1.2-2.8-2-2.8-3.1 0-.8.6-1.4 1.4-1.4.6 0 1.1.3 1.4.8.3-.5.8-.8 1.4-.8.8 0 1.4.6 1.4 1.4 0 1.1-.9 1.9-2.8 3.1z" transform="translate(0 -.2)"/></svg></div>
-        <h3 class="np-title">Cartes de remerciement</h3>
-        <p class="np-text">Une attention personnalisée à glisser dans vos colis ou à remettre à vos clients.</p>
+      <article class="np-tile reveal">
+        <div class="np-stage"><div class="mk-thanks" aria-hidden="true"><b>Merci</b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.3C1.2 8.4 3 5 6.4 5c2 0 3.5 1.1 4.6 2.8h2C14.1 6.1 15.6 5 17.6 5 21 5 22.8 8.4 21.5 11.7 19.5 16.4 12 21 12 21z"/></svg><i></i></div></div>
+        <h3>Cartes de remerciement</h3>
+        <p>Une attention personnalisée à glisser dans vos colis ou à remettre à vos clients.</p>
       </article>
+      </div>
     </div>
   </section>
 
@@ -1721,6 +1816,17 @@ window.addEventListener('load', () => {
       if (io && !reduce) { io.observe(v); }
     });
   });
+})();
+</script>
+<script>
+/* Vidéos de la page : lecture muette en boucle quand elles sont visibles */
+(function () {
+  var vs = document.querySelectorAll('.np-media video');
+  if (!vs.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); } else { e.target.pause(); } });
+  }, { threshold: 0.35 });
+  vs.forEach(function (v) { io.observe(v); });
 })();
 </script>
 </body>
