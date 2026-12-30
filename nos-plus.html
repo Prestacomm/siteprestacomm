@@ -1484,12 +1484,13 @@
     .np-link:hover { gap: 0.85rem; border-color: var(--fg); }
 
     /* tuiles « création et supports » */
-    .np-bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+    .np-bento { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; }
     .np-tile { border-radius: var(--r-card); padding: 1.1rem 1.1rem 1.9rem; background: #fff; transition: background-color 0.4s ease; display: flex; flex-direction: column; }
     .np-tile--wide { grid-column: span 2; }
     .np-tile:nth-child(1) { background: #E4EDFB; } .np-tile:nth-child(1):hover { background: #BFD5F6; }
     .np-tile:nth-child(2) { background: #FCE4E7; } .np-tile:nth-child(2):hover { background: #F5B9C5; }
     .np-tile:nth-child(3) { background: #FEF1CB; } .np-tile:nth-child(3):hover { background: #FBE7A8; }
+    .np-tile:nth-child(4) .np-stage { background: #F4F0EB; }
     .np-tile:nth-child(4) { background: #fff; } .np-tile:nth-child(4):hover { background: #E9E2D8; }
     .np-tile:nth-child(5) { background: #E4EDFB; } .np-tile:nth-child(5):hover { background: #BFD5F6; }
     .np-stage { height: 250px; border-radius: 20px; background: rgba(255,255,255,0.55); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; margin-bottom: 1.4rem; }
@@ -1526,11 +1527,11 @@
     .mk-flyer .l { height: 4px; border-radius: 2px; background: #e6cfd3; margin-bottom: 5px; } .mk-flyer .l:nth-child(3) { width: 80%; }
     .mk-flyer .cta { position: absolute; left: 11px; bottom: 11px; height: 14px; width: 46px; border-radius: 8px; background: var(--gold); }
     .mk-flyer.back { position: absolute; transform: rotate(7deg) translate(34px, 6px); opacity: 0.85; }
-    .mk-bc { width: 190px; aspect-ratio: 1.75 / 1; border-radius: 10px; box-shadow: 0 20px 36px -20px rgba(124,15,39,0.6); padding: 14px; position: absolute; }
-    .mk-bc.front { background: var(--fg); transform: rotate(-6deg) translate(-26px, -22px); color: #FDEAAD; display: flex; flex-direction: column; justify-content: space-between; }
+    .mk-bc { width: 150px; aspect-ratio: 1.75 / 1; border-radius: 10px; box-shadow: 0 20px 36px -20px rgba(124,15,39,0.6); padding: 11px; position: absolute; }
+    .mk-bc.front { background: var(--fg); transform: rotate(-6deg) translate(-14px, -18px); color: #FDEAAD; display: flex; flex-direction: column; justify-content: space-between; }
     .mk-bc.front .lg { width: 34px; height: 34px; border-radius: 50%; background: var(--gold); }
     .mk-bc.front .ln { height: 5px; width: 60%; border-radius: 3px; background: rgba(253,234,173,0.5); }
-    .mk-bc.back { background: #fff; transform: rotate(5deg) translate(24px, 24px); display: flex; flex-direction: column; justify-content: center; gap: 7px; }
+    .mk-bc.back { background: #fff; transform: rotate(5deg) translate(14px, 20px); display: flex; flex-direction: column; justify-content: center; gap: 7px; }
     .mk-bc.back i { display: block; height: 6px; border-radius: 3px; background: #e6cfd3; } .mk-bc.back i:first-child { width: 55%; background: var(--fg); height: 8px; } .mk-bc.back i:last-child { width: 40%; }
     .mk-thanks { width: 170px; aspect-ratio: 1.3 / 1; border-radius: 12px; background: #FDEAAD; box-shadow: 0 22px 40px -22px rgba(124,15,39,0.55); transform: rotate(-2.5deg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; border: 6px solid #fff; }
     .mk-thanks b { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; font-size: 2rem; line-height: 1; color: var(--fg); }
@@ -1556,8 +1557,10 @@
     .pic-modal-close svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2.4; fill: none; stroke-linecap: round; }
     body.pic-lock { overflow: hidden; }
     /* sites réalisés */
-    .np-sites-title { font-family: 'Inter Tight', sans-serif; font-weight: 700; letter-spacing: -0.02em; font-size: 1.5rem; color: var(--fg); margin: 0 0 1.4rem; }
-    .np-sites { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-bottom: 3.8rem; }
+    .np-sites-head { margin-bottom: 1.6rem; }
+    .np-sites-title { font-family: 'Inter Tight', sans-serif; font-weight: 700; letter-spacing: -0.02em; font-size: 1.6rem; color: var(--fg); margin: 0 0 0.5rem; }
+    .np-sites-lead { margin: 0; max-width: 62ch; color: var(--mid); line-height: 1.65; }
+    .np-sites { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; margin-bottom: 3.8rem; }
     .np-site { display: flex; flex-direction: column; text-decoration: none; color: inherit; border-radius: var(--r-card); background: #fff; padding: 0.9rem 0.9rem 1.6rem; transition: background-color 0.4s ease; box-shadow: 0 26px 50px -36px rgba(124,15,39,0.55); }
     .np-site:hover { background: #FCE4E7; }
     .np-site:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
@@ -1570,7 +1573,6 @@
     .np-site-info { padding: 1.3rem 0.8rem 0; }
     .np-site-info h4 { font-family: 'Inter Tight', sans-serif; font-weight: 700; letter-spacing: -0.02em; font-size: 1.2rem; color: var(--fg); margin: 0 0 0.4rem; }
     .np-site-info p { margin: 0 0 1rem; font-size: 0.93rem; line-height: 1.6; color: var(--mid); }
-    @media (max-width: 1000px) { .np-sites { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 640px) { .np-sites { grid-template-columns: 1fr; } }
     @media (max-width: 900px) {
       .np-row, .np-row--flip { grid-template-columns: 1fr; }
@@ -1662,7 +1664,10 @@
     <div class="np-wrap">
       <h2 class="np-h2" id="np-h-sup">Création et supports</h2>
       <p class="np-intro">Tout ce qu’il faut pour que votre image soit cohérente, en ligne comme sur papier.</p>
-      <h3 class="np-sites-title">Des sites que nous avons créés</h3>
+      <div class="np-sites-head">
+        <h3 class="np-sites-title">Création de site internet</h3>
+        <p class="np-sites-lead">Un site clair, à l’image de votre activité, qui présente vos services, vos produits ou vos chambres et facilite la prise de contact. Voici quelques-uns de ceux que nous avons créés.</p>
+      </div>
       <div class="np-sites">
         <a class="np-site reveal" href="https://www.foie-gras-quillot.com/" target="_blank" rel="noopener" aria-label="Voir le site Foie Gras Quillot (s’ouvre dans un nouvel onglet)">
           <div class="np-browser"><div class="np-browser-bar" aria-hidden="true"><i></i><i></i><i></i><b>foie-gras-quillot.com</b></div><img src="assets/sites/foie-gras-quillot.jpg" alt="Page d’accueil du site Foie Gras Quillot" loading="lazy" /></div>
@@ -1676,13 +1681,12 @@
           <div class="np-browser"><div class="np-browser-bar" aria-hidden="true"><i></i><i></i><i></i><b>hotel-le-dauphin-orleans.com</b></div><img src="assets/sites/hotel-le-dauphin.jpg" alt="Page d’accueil du site Hôtel Le Dauphin" loading="lazy" /></div>
           <div class="np-site-info"><h4>Hôtel Le Dauphin</h4><p>Le site de l’hôtel : chambres, services, galerie photos et réservation.</p><span class="np-link">Voir le site <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M4 10l6-6M5 4h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
         </a>
+        <a class="np-site reveal" href="https://lepicerieduchateau.fr/" target="_blank" rel="noopener" aria-label="Voir le site L’Épicerie du Château (s’ouvre dans un nouvel onglet)">
+          <div class="np-browser"><div class="np-browser-bar" aria-hidden="true"><i></i><i></i><i></i><b>lepicerieduchateau.fr</b></div><img src="assets/sites/epicerie-du-chateau.jpg" alt="Page d’accueil du site L’Épicerie du Château" loading="lazy" /></div>
+          <div class="np-site-info"><h4>L’Épicerie du Château</h4><p>La boutique en ligne de l’épicerie fine de Noirmoutier : les produits de l’île, l’histoire de la maison et la commande.</p><span class="np-link">Voir le site <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M4 10l6-6M5 4h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        </a>
       </div>
       <div class="np-bento">
-      <article class="np-tile np-tile--wide reveal">
-        <div class="np-stage"><div class="mk-site" aria-hidden="true"><div class="mk-bar"><i></i><i></i><i></i><b></b></div><div class="mk-nav"><div class="lg"></div><span></span><span></span><span></span><div class="btn"></div></div><div class="mk-hero"><div><div class="t1"></div><div class="t2"></div><div class="t3"></div><div class="t3" style="width:70%"></div><div class="t4"></div></div><div class="ph"></div></div><div class="mk-cards"><i></i><i></i><i></i></div></div></div>
-        <h3>Création de site internet</h3>
-        <p>Un site clair, à l’image de votre activité, qui présente vos services, vos réalisations et facilite la prise de contact.</p>
-      </article>
       <article class="np-tile reveal">
         <div class="np-stage"><div class="mk-poster" aria-hidden="true"><div><div class="big">Votre <em>événement</em></div><div class="line" style="width:70%"></div><div class="line" style="width:50%"></div></div><div class="dot"></div></div></div>
         <h3>Affiches</h3>
