@@ -1706,6 +1706,10 @@
         <figcaption class="fan-cap"><b>Photo culinaire</b><span>Contenu réseaux sociaux</span></figcaption>
       </figure>
       <figure class="fan-card">
+        <img src="assets/gallery/popcorn-pot.jpg" alt="Mains tenant un pot de pop-corn caramel au bord d'une piscine, avec deux bols, un chapeau de paille et des lunettes de soleil" loading="lazy" />
+        <figcaption class="fan-cap"><b>Photo produit</b><span>Contenu réseaux sociaux</span></figcaption>
+      </figure>
+      <figure class="fan-card">
         <img src="assets/gallery/cuisine-claire.jpg" alt="Cuisine claire et moderne avec une table dressée aux bougies" loading="lazy" />
         <figcaption class="fan-cap"><b>Photo d'intérieur</b><span>Contenu réseaux sociaux</span></figcaption>
       </figure>
@@ -2267,7 +2271,7 @@ window.addEventListener('load', () => {
       { rot: 21,  scale: 0.7756, x: 30,  y: 7.3, zIndex: 1 },
     ];
     const needsPagination = total > MAX_VISIBLE;
-    let centerIndex = needsPagination ? HALF : total >> 1;
+    let centerIndex = needsPagination ? 0 : total >> 1; /* départ : première photo au centre, les dernières à gauche */
     let isAnimating = false, hasEntered = false, direction = null;
     let prevVisible = new Set();
     let teardown = null;
