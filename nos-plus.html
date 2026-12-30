@@ -1537,6 +1537,24 @@
     .mk-thanks svg { width: 26px; height: 26px; color: var(--gold); }
     .mk-thanks i { display: block; height: 4px; width: 56px; border-radius: 2px; background: rgba(124,15,39,0.25); }
 
+    /* médias cliquables */
+    .np-media video, .np-media--duo figure { cursor: pointer; }
+    .np-media--duo figure { transition: translate 0.35s ease, box-shadow 0.35s; }
+    .np-media--duo figure:hover { translate: 0 -4px; box-shadow: 0 32px 56px -28px rgba(124,15,39,0.7); }
+    .np-media:has(video) { cursor: pointer; }
+    .np-media:focus-visible, .np-media--duo figure:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .np-play { position: absolute; right: 1rem; bottom: 1rem; z-index: 2; width: 54px; height: 54px; border-radius: 50%; background: var(--fg); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 22px rgba(0,0,0,0.3); transition: background 0.3s, scale 0.3s; pointer-events: none; }
+    .np-play svg { width: 20px; height: 20px; margin-left: 2px; fill: currentColor; }
+    .np-media:hover .np-play { background: var(--gold); scale: 1.08; }
+    .pic-modal { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center; flex-direction: column; gap: 0.9rem; padding: 1rem; background: rgba(27,18,20,0.78); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+    .pic-modal.is-open { display: flex; }
+    .pic-modal-box { position: relative; max-width: 94vw; border-radius: 22px; overflow: hidden; background: #000; box-shadow: 0 30px 80px rgba(0,0,0,0.5); }
+    .pic-modal-box img { display: block; max-width: 94vw; max-height: 82vh; width: auto; height: auto; }
+    .pic-modal-close { all: unset; box-sizing: border-box; cursor: pointer; position: absolute; top: 0.9rem; right: 0.9rem; z-index: 2; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.1rem; border-radius: 999px; background: var(--fg); color: #fff; font-size: 0.9rem; font-weight: 600; box-shadow: 0 6px 18px rgba(0,0,0,0.35); transition: background 0.3s; }
+    .pic-modal-close:hover { background: var(--gold); }
+    .pic-modal-close:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .pic-modal-close svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2.4; fill: none; stroke-linecap: round; }
+    body.pic-lock { overflow: hidden; }
     @media (max-width: 900px) {
       .np-row, .np-row--flip { grid-template-columns: 1fr; }
       .np-row--flip .np-media { order: 0; }
@@ -1581,7 +1599,7 @@
       <h2 class="np-h2" id="np-h-img">Image et vidéo</h2>
       <p class="np-intro">Des prises de vue pensées pour vos réseaux, votre site et vos supports.</p>
       <div class="np-row reveal">
-        <div class="np-media"><video muted loop playsinline preload="none" poster="assets/videos/oree-des-chenes.jpg" src="assets/videos/oree-des-chenes.mp4" aria-hidden="true" tabindex="-1"></video><span class="np-media-tag">Vue aérienne · L’Orée des Chênes</span></div>
+        <div class="np-media" role="button" tabindex="0" data-open="video" aria-label="Lire la vidéo : Drone, vue aérienne de L’Orée des Chênes"><video muted loop playsinline preload="none" poster="assets/videos/oree-des-chenes.jpg" src="assets/videos/oree-des-chenes.mp4" aria-hidden="true" tabindex="-1"></video><span class="np-media-tag">Vue aérienne · L’Orée des Chênes</span><span class="np-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></span></div>
         <div class="np-text">
           <p class="np-num">01</p>
           <h3>Drone</h3>
@@ -1591,7 +1609,7 @@
         </div>
       </div>
       <div class="np-row np-row--flip reveal">
-        <div class="np-media"><video muted loop playsinline preload="none" poster="assets/videos/tuilerie-jpo.jpg" src="assets/videos/tuilerie-jpo.mp4" aria-hidden="true" tabindex="-1"></video><span class="np-media-tag">Journée portes ouvertes</span></div>
+        <div class="np-media" role="button" tabindex="0" data-open="video" aria-label="Lire la vidéo : Événements, journée portes ouvertes de la Tuilerie de la Bretêche"><video muted loop playsinline preload="none" poster="assets/videos/tuilerie-jpo.jpg" src="assets/videos/tuilerie-jpo.mp4" aria-hidden="true" tabindex="-1"></video><span class="np-media-tag">Journée portes ouvertes</span><span class="np-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></span></div>
         <div class="np-text">
           <p class="np-num">02</p>
           <h3>Photo et vidéo pour événements</h3>
@@ -1601,7 +1619,7 @@
         </div>
       </div>
       <div class="np-row reveal">
-        <div class="np-media np-media--duo"><figure><img src="assets/gallery/popcorn-pot.jpg" alt="Pot de pop-corn caramel tenu au bord d’une piscine" loading="lazy" /></figure><figure><img src="assets/gallery/vin-porte-chic.jpg" alt="Bouteille de vin rouge et verre sur une table sombre" loading="lazy" /></figure></div>
+        <div class="np-media np-media--duo"><figure role="button" tabindex="0" data-open="photo" aria-label="Voir la photo en grand : pot de pop-corn caramel"><img src="assets/gallery/popcorn-pot.jpg" alt="Pot de pop-corn caramel tenu au bord d’une piscine" loading="lazy" /></figure><figure role="button" tabindex="0" data-open="photo" aria-label="Voir la photo en grand : bouteille de vin rouge"><img src="assets/gallery/vin-porte-chic.jpg" alt="Bouteille de vin rouge et verre sur une table sombre" loading="lazy" /></figure></div>
         <div class="np-text">
           <p class="np-num">03</p>
           <h3>Photos de produits</h3>
@@ -1611,7 +1629,7 @@
         </div>
       </div>
       <div class="np-row np-row--flip reveal">
-        <div class="np-media"><video muted loop playsinline preload="none" poster="assets/videos/reel-dordogne.jpg" src="assets/videos/reel-dordogne.mp4" aria-hidden="true" tabindex="-1"></video><span class="np-media-tag">Reportage · Dordogne</span></div>
+        <div class="np-media" role="button" tabindex="0" data-open="video" aria-label="Lire la vidéo : Reportage en Dordogne"><video muted loop playsinline preload="none" poster="assets/videos/reel-dordogne.jpg" src="assets/videos/reel-dordogne.mp4" aria-hidden="true" tabindex="-1"></video><span class="np-media-tag">Reportage · Dordogne</span><span class="np-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></span></div>
         <div class="np-text">
           <p class="np-num">04</p>
           <h3>Reportages</h3>
@@ -1827,6 +1845,60 @@ window.addEventListener('load', () => {
     es.forEach(function (e) { if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); } else { e.target.pause(); } });
   }, { threshold: 0.35 });
   vs.forEach(function (v) { io.observe(v); });
+})();
+</script>
+<script>
+/* Clic sur une vidéo : lecteur plein écran avec le son ; clic sur une photo : affichage en grand */
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var vm = document.createElement('div');
+  vm.className = 'vid-modal'; vm.setAttribute('role', 'dialog'); vm.setAttribute('aria-modal', 'true'); vm.setAttribute('aria-label', 'Lecteur vidéo');
+  vm.innerHTML = '<div class="vid-modal-box"><video controls playsinline></video><button type="button" class="vid-modal-close">Fermer <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>';
+  var pm = document.createElement('div');
+  pm.className = 'pic-modal'; pm.setAttribute('role', 'dialog'); pm.setAttribute('aria-modal', 'true'); pm.setAttribute('aria-label', 'Photo en grand');
+  pm.innerHTML = '<div class="pic-modal-box"><img alt="" /><button type="button" class="pic-modal-close">Fermer <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>';
+  document.body.appendChild(vm); document.body.appendChild(pm);
+  var mv = vm.querySelector('video'), vClose = vm.querySelector('.vid-modal-close');
+  var pImg = pm.querySelector('img'), pClose = pm.querySelector('.pic-modal-close');
+  var from = null, current = null;
+
+  function openVideo(box) {
+    var v = box.querySelector('video'); from = box; current = vm;
+    document.querySelectorAll('.np-media video').forEach(function (x) { x.pause(); });
+    mv.poster = v.getAttribute('poster') || ''; mv.src = v.getAttribute('src'); mv.muted = false; mv.volume = 1;
+    vm.classList.add('is-open'); document.body.classList.add('vid-lock');
+    var p = mv.play(); if (p && p.catch) p.catch(function () {});
+    vClose.focus();
+  }
+  function openPhoto(fig) {
+    var img = fig.querySelector('img'); from = fig; current = pm;
+    pImg.src = img.currentSrc || img.src; pImg.alt = img.alt;
+    pm.classList.add('is-open'); document.body.classList.add('pic-lock');
+    pClose.focus();
+  }
+  function closeAll() {
+    if (!current) return;
+    if (current === vm) { mv.pause(); mv.removeAttribute('src'); mv.load(); document.body.classList.remove('vid-lock'); }
+    else { document.body.classList.remove('pic-lock'); }
+    current.classList.remove('is-open'); current = null;
+    if (from) from.focus({ preventScroll: true });
+    if (!reduce) document.querySelectorAll('.np-media video').forEach(function (x) {
+      var r = x.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < innerHeight) { var p = x.play(); if (p && p.catch) p.catch(function () {}); }
+    });
+  }
+  vClose.addEventListener('click', closeAll); pClose.addEventListener('click', closeAll);
+  vm.addEventListener('click', function (e) { if (e.target === vm) closeAll(); });
+  pm.addEventListener('click', function (e) { if (e.target === pm) closeAll(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeAll();
+    else if (e.key === 'Tab' && current) { e.preventDefault(); (current === vm ? vClose : pClose).focus(); }
+  });
+  document.querySelectorAll('[data-open]').forEach(function (el) {
+    var go = function () { el.dataset.open === 'video' ? openVideo(el) : openPhoto(el); };
+    el.addEventListener('click', go);
+    el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
 })();
 </script>
 </body>
