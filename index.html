@@ -2267,7 +2267,7 @@ window.addEventListener('load', () => {
       { rot: 21,  scale: 0.7756, x: 30,  y: 7.3, zIndex: 1 },
     ];
     const needsPagination = total > MAX_VISIBLE;
-    let centerIndex = needsPagination ? HALF : total >> 1;
+    let centerIndex = needsPagination ? 0 : total >> 1; /* départ : première photo au centre, les dernières à gauche */
     let isAnimating = false, hasEntered = false, direction = null;
     let prevVisible = new Set();
     let teardown = null;
