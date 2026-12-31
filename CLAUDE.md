@@ -49,7 +49,7 @@ There is no pricing section and no platform marquee anymore (both were removed o
 
 **`#booking`** ("Quelle est votre situation ?", sits before the FAQ): 3 intent cards. Clicking a card shows one of three panels below — `#panel-questionnaire`, `#panel-calendly`, `#panel-contact`. Calendly script (`assets.calendly.com/assets/external/widget.js`) is lazy-loaded only when the calendly card is selected. Calendly URL: `https://calendly.com/contact-prestacomm/30min`. Forms use `action="mailto:contact.prestacomm@gmail.com"`.
 
-**`#faq`** (bg `--bg-3`): 5 `<details>`/`<summary>` accordion items. No JS needed — native HTML. Icon rotates 45° on `details[open]` via CSS. The "engagement de durée" answer now says contracts run over a few months chosen with the client. The "Quels types de contenus" answer still mentions "formule Premium" (to rewrite).
+**`#faq`** (bg `--bg-3`): 5 `<details>`/`<summary>` accordion items. No JS needed — native HTML. Icon rotates 45° on `details[open]` via CSS. The "engagement de durée" answer now says contracts run over a few months chosen with the client. The "Que comprend exactement le contenu ?" answer now says that, for every client, we visit monthly for photo/video sessions (no "formule Premium" wording anymore).
 
 ## Menu du haut
 
